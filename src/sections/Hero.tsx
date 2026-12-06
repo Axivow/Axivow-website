@@ -66,10 +66,10 @@ export default function Hero() {
             </p>
           </AnimatedContent>
 
-          <h1 className="hero-title" aria-label="看清每个 Agent，拦住危险调用。">
+          <h1 className="hero-title" aria-label="让 AI 放手去做，让风险止步于前。">
             <span className="hero-line" aria-hidden="true">
               <SplitText
-                text="看清每个 Agent"
+                text="让 AI 放手去做"
                 tag="span"
                 splitType="chars"
                 effect="blur"
@@ -85,7 +85,7 @@ export default function Hero() {
             </span>
             <span className="hero-line hero-line-accent" aria-hidden="true">
               <SplitText
-                text="拦住危险调用。"
+                text="让风险止步于前。"
                 tag="span"
                 splitType="chars"
                 effect="blur"
