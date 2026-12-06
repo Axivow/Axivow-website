@@ -4,13 +4,13 @@ const docsRef = 'phase-1-detailed-plans';
 export const site = {
   name: 'Axivow',
   url: 'https://axivow.io',
-  github: 'https://github.com/Axivow/Axivow',
-  issues: 'https://github.com/Axivow/Axivow/issues',
-  license: 'https://github.com/Axivow/Axivow/blob/main/LICENSE',
-  docs: `https://github.com/Axivow/Axivow/tree/${docsRef}/docs`,
-  productGuide: `https://github.com/Axivow/Axivow/blob/${docsRef}/docs/product/axivow-product-guide.md`,
-  deployment: `https://github.com/Axivow/Axivow/blob/${docsRef}/docs/architecture/deployment.md`,
-  deployReadme: `https://github.com/Axivow/Axivow/blob/${docsRef}/deployments/docker/README.md`,
+  github: 'https://github.com/UzJu/Axivow',
+  issues: 'https://github.com/UzJu/Axivow/issues',
+  license: 'https://github.com/UzJu/Axivow/blob/main/LICENSE',
+  docs: `https://github.com/UzJu/Axivow/tree/${docsRef}/docs`,
+  productGuide: `https://github.com/UzJu/Axivow/blob/${docsRef}/docs/product/axivow-product-guide.md`,
+  deployment: `https://github.com/UzJu/Axivow/blob/${docsRef}/docs/architecture/deployment.md`,
+  deployReadme: `https://github.com/UzJu/Axivow/blob/${docsRef}/deployments/docker/README.md`,
 } as const;
 
 export const navLinks = [

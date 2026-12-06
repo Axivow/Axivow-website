@@ -44,7 +44,7 @@ export default function Footer() {
             <p>统一、开源自托管的 AI 安全平台。保护 Agent、Skill、MCP 集成与 Prompt。</p>
             <a className="footer-github" href={site.github} target="_blank" rel="noreferrer">
               <GithubIcon />
-              Axivow/Axivow
+              UzJu/Axivow
             </a>
           </div>
 

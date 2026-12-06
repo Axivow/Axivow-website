@@ -3,7 +3,7 @@ import AnimatedContent from '../components/reactbits/AnimatedContent';
 import { ArrowUpRight, CopyIcon, CheckIcon } from '../components/icons';
 import { site } from '../data/site';
 
-const deployCommand = `git clone https://github.com/Axivow/Axivow.git
+const deployCommand = `git clone https://github.com/UzJu/Axivow.git
 cd Axivow
 bash scripts/deploy-local.sh`;
 

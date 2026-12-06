@@ -35,7 +35,7 @@ Axivow 是开源自托管的 AI 安全平台，保护 AI Agent、Skill、MCP 集
 - 产品演示按真实控制台结构重建，覆盖接入端点、盘点资产、Skill 检测、敏感数据与运行时告警五步；所有数据均为虚构。
 - 深色主题贯通全站；首屏 WebGL 动效、滚动入场与指针交互；适配至 320px 窄屏。
 - 纯静态站点：无后端、无环境变量、无运行时 API 请求。
-- 部署在 Cloudflare Pages，生产地址 [https://axivow.io](https://axivow.io)。
+- 部署在 Cloudflare Workers（静态资源），生产地址 [https://axivow.io](https://axivow.io)。
 
 ## 本地开发
 
@@ -61,15 +61,16 @@ npm run typecheck
 
 ## 部署
 
-Cloudflare Pages 配置：
+Cloudflare Workers（静态资源）配置，`wrangler.jsonc` 将 `dist/` 作为 assets 目录：
 
 | 项目 | 值 |
 | --- | --- |
 | Build command | `npm run build` |
-| Output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
 | Node.js | 22（见 `.nvmrc`） |
 
-`public/_headers` 提供基础安全响应头与静态资源长期缓存。站点不依赖环境变量或 Secret。
+构建依赖由 Workers Builds 按 `package-lock.json` 自动安装；`wrangler.jsonc` 中 `previews: {}` 与 `preview_urls: true` 对应新的预览构建模型。`public/_headers` 会随构建进入 `dist`，由 Workers 静态资源读取。站点不依赖环境变量或 Secret。
 
 ## 页面结构
 
@@ -132,7 +133,7 @@ React Bits 组件源码位于 `src/components/reactbits/`，样式已按本站�
 ## 相关链接
 
 - 官网：[https://axivow.io](https://axivow.io)
-- 主产品源码：[https://github.com/Axivow/Axivow](https://github.com/Axivow/Axivow)
-- 产品功能说明：[axivow-product-guide.md](https://github.com/Axivow/Axivow/blob/phase-1-detailed-plans/docs/product/axivow-product-guide.md)
-- 部署架构：[deployment.md](https://github.com/Axivow/Axivow/blob/phase-1-detailed-plans/docs/architecture/deployment.md)
-- 问题反馈：[https://github.com/Axivow/Axivow/issues](https://github.com/Axivow/Axivow/issues)
+- 主产品源码：[https://github.com/UzJu/Axivow](https://github.com/UzJu/Axivow)
+- 产品功能说明：[axivow-product-guide.md](https://github.com/UzJu/Axivow/blob/phase-1-detailed-plans/docs/product/axivow-product-guide.md)
+- 部署架构：[deployment.md](https://github.com/UzJu/Axivow/blob/phase-1-detailed-plans/docs/architecture/deployment.md)
+- 问题反馈：[https://github.com/UzJu/Axivow/issues](https://github.com/UzJu/Axivow/issues)
