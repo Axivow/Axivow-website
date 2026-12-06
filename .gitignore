@@ -1,0 +1,22 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Tooling caches
+.vite
+*.log
+*.tsbuildinfo
+
+# Editors
+.idea/
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json
+.claude/*.local.*
