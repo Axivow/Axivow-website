@@ -3,6 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var lang = params.get('lang');
+          if (lang !== 'en' && lang !== 'zh') lang = localStorage.getItem('axivow-locale');
+          if (lang !== 'en' && lang !== 'zh') {
+            var list =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language];
+            lang = list.some(function (item) {
+              return String(item).toLowerCase().indexOf('zh') === 0;
+            })
+              ? 'zh'
+              : 'en';
+          }
+          document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        } catch (error) {
+          // Keep the default Chinese language when storage is unavailable.
+        }
+      })();
+    </script>
     <title>Axivow — 开源、自托管的 AI 安全平台</title>
     <meta
       name="description"

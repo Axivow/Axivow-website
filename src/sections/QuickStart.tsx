@@ -2,6 +2,7 @@ import { useState } from 'react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import { ArrowUpRight, CopyIcon, CheckIcon } from '../components/icons';
 import { site } from '../data/site';
+import { useLocale } from '../i18n';
 
 const deployCommand = `git clone https://github.com/UzJu/Axivow.git
 cd Axivow
@@ -53,6 +54,7 @@ const deployFacts = [
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLocale();
 
   const copy = async () => {
     try {
@@ -67,12 +69,13 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <button type="button" className="copy-button" onClick={copy} aria-label={label}>
       {copied ? <CheckIcon /> : <CopyIcon />}
-      <span aria-live="polite">{copied ? '已复制' : '复制'}</span>
+      <span aria-live="polite">{copied ? t('已复制') : t('复制')}</span>
     </button>
   );
 }
 
 export default function QuickStart() {
+  const { t } = useLocale();
   return (
     <section className="section start-section" id="start">
       <div className="container">
@@ -82,11 +85,9 @@ export default function QuickStart() {
               <span className="eyebrow-dot" aria-hidden="true" />
               QUICK START
             </p>
-            <h2>三步跑通控制面、端点与第一条策略</h2>
+            <h2>{t('三步跑通控制面、端点与第一条策略')}</h2>
             <p className="section-lead">
-              当前可用的自托管方式是单机 Docker Compose：web、api、worker 与 PostgreSQL
-              在本机启动，控制台默认运行在 http://localhost:8081。端点 Agent 以原生包接入
-              macOS、Windows 或 Linux。
+              {t('当前可用的自托管方式是单机 Docker Compose：web、api、worker 与 PostgreSQL 在本机启动，控制台默认运行在 http://localhost:8081。端点 Agent 以原生包接入 macOS、Windows 或 Linux。')}
             </p>
           </div>
         </AnimatedContent>
@@ -98,8 +99,8 @@ export default function QuickStart() {
                 <li key={step.num}>
                   <span className="start-num">{step.num}</span>
                   <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
+                    <h3>{t(step.title)}</h3>
+                    <p>{t(step.body)}</p>
                   </div>
                 </li>
               ))}
@@ -109,23 +110,23 @@ export default function QuickStart() {
           <AnimatedContent distance={80} direction="horizontal" duration={0.95} blur={10} scale={0.96} delay={0.1}>
             <div className="start-card">
               <div className="start-card-head">
-                <span>启动控制面</span>
-                <CopyButton text={deployCommand} label="复制部署命令" />
+                <span>{t('启动控制面')}</span>
+                <CopyButton text={deployCommand} label={t('复制部署命令')} />
               </div>
               <pre className="code-block">
                 <code>{deployCommand}</code>
               </pre>
               <div className="start-card-foot">
-                <span>控制台 · http://localhost:8081</span>
-                <span>首次登录强制改密</span>
+                <span>{t('控制台 · http://localhost:8081')}</span>
+                <span>{t('首次登录强制改密')}</span>
               </div>
 
               <details className="build-details">
-                <summary>从源码构建（开发环境）</summary>
-                <p>需要 Go 1.26.10、Node.js ≥22（官方镜像使用 26）与 npm；前端控制台在 frontend/ 目录运行，开发态默认 8000，Compose 部署为 8081。</p>
+                <summary>{t('从源码构建（开发环境）')}</summary>
+                <p>{t('需要 Go 1.26.10、Node.js ≥22（官方镜像使用 26）与 npm；前端控制台在 frontend/ 目录运行，开发态默认 8000，Compose 部署为 8081。')}</p>
                 <div className="start-card-head">
-                  <span>构建 Agent 与 Backend</span>
-                  <CopyButton text={buildCommand} label="复制构建命令" />
+                  <span>{t('构建 Agent 与 Backend')}</span>
+                  <CopyButton text={buildCommand} label={t('复制构建命令')} />
                 </div>
                 <pre className="code-block">
                   <code>{buildCommand}</code>
@@ -138,9 +139,9 @@ export default function QuickStart() {
         <AnimatedContent distance={44} duration={0.9} blur={8} stagger={0.11} scale={0.96} className="deploy-facts">
             {deployFacts.map((item) => (
               <div className="deploy-fact" key={item.label}>
-                <span>{item.label}</span>
-                <strong>{item.value}</strong>
-                <small>{item.note}</small>
+                <span>{t(item.label)}</span>
+                <strong>{t(item.value)}</strong>
+                <small>{t(item.note)}</small>
               </div>
             ))}
         </AnimatedContent>
@@ -148,19 +149,19 @@ export default function QuickStart() {
         <AnimatedContent distance={36} duration={0.8} blur={6}>
           <div className="start-links">
             <a href={site.deployReadme} target="_blank" rel="noreferrer">
-              部署说明
+              {t('部署说明')}
               <ArrowUpRight />
             </a>
             <a href={site.deployment} target="_blank" rel="noreferrer">
-              部署架构
+              {t('部署架构')}
               <ArrowUpRight />
             </a>
             <a href={site.productGuide} target="_blank" rel="noreferrer">
-              产品功能说明
+              {t('产品功能说明')}
               <ArrowUpRight />
             </a>
             <a href={site.github} target="_blank" rel="noreferrer">
-              GitHub 仓库
+              {t('GitHub 仓库')}
               <ArrowUpRight />
             </a>
           </div>

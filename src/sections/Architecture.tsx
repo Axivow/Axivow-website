@@ -2,6 +2,7 @@ import AnimatedContent from '../components/reactbits/AnimatedContent';
 import Iridescence from '../components/reactbits/Iridescence';
 import { site } from '../data/site';
 import { ArrowUpRight, LockIcon } from '../components/icons';
+import { useLocale } from '../i18n';
 
 const facts = [
   '单机 Docker Compose 基线：默认启动 web、api、worker 与 PostgreSQL；Gateway 需通过独立 profile 启用。',
@@ -13,6 +14,7 @@ const facts = [
 ];
 
 export default function Architecture() {
+  const { t } = useLocale();
   return (
     <section className="section arch-section" id="architecture">
       <div className="arch-bg" aria-hidden="true">
@@ -40,11 +42,9 @@ export default function Architecture() {
               <span className="eyebrow-dot" aria-hidden="true" />
               ARCHITECTURE
             </p>
-            <h2>端点、控制面与独立组件</h2>
+            <h2>{t('端点、控制面与独立组件')}</h2>
             <p className="section-lead">
-              Agent 与 Backend 是独立程序；Web 控制台只通过 REST API 访问数据。默认 Compose 只启动
-              web、api、worker 与 PostgreSQL；Gateway 通过独立 profile 启用，Sandbox Manager / Worker
-              部署在独立隔离节点。
+              {t('Agent 与 Backend 是独立程序；Web 控制台只通过 REST API 访问数据。默认 Compose 只启动 web、api、worker 与 PostgreSQL；Gateway 通过独立 profile 启用，Sandbox Manager / Worker 部署在独立隔离节点。')}
             </p>
           </div>
         </AnimatedContent>
@@ -54,8 +54,8 @@ export default function Architecture() {
             <i />
             GATEWAY · OPTIONAL
           </span>
-          <strong>模型流量收口</strong>
-          <small>只记录实际经过网关的请求与安全决策</small>
+          <strong>{t('模型流量收口')}</strong>
+          <small>{t('只记录实际经过网关的请求与安全决策')}</small>
         </div>
 
         <AnimatedContent
@@ -67,17 +67,17 @@ export default function Architecture() {
           scale={0.95}
           className="arch-diagram"
           role="img"
-          aria-label="Axivow 架构：端点 Agent 通过 gRPC 连接控制面；控制面包含 REST API、Worker 与 PostgreSQL；Web 控制台经 NGINX 反代 REST 访问。"
+          aria-label={t('Axivow 架构：端点 Agent 通过 gRPC 连接控制面；控制面包含 REST API、Worker 与 PostgreSQL；Web 控制台经 NGINX 反代 REST 访问。')}
         >
             <div className="arch-col">
               <span className="arch-label">ENDPOINT</span>
               <div className="arch-node">
-                <strong>端点 Agent</strong>
-                <span>macOS · Windows · Linux 原生安装</span>
+                <strong>{t('端点 Agent')}</strong>
+                <span>{t('macOS · Windows · Linux 原生安装')}</span>
                 <ul>
-                  <li>Agent 服务 + 每用户 Helper</li>
-                  <li>产品 Hook 接入 / Claude Code Mods</li>
-                  <li>本地策略执行 + 有界加密队列</li>
+                  <li>{t('Agent 服务 + 每用户 Helper')}</li>
+                  <li>{t('产品 Hook 接入 / Claude Code Mods')}</li>
+                  <li>{t('本地策略执行 + 有界加密队列')}</li>
                 </ul>
               </div>
             </div>
@@ -85,18 +85,18 @@ export default function Architecture() {
             <div className="arch-link">
               <span>gRPC</span>
               <i aria-hidden="true" />
-              <small>9443 · Bearer<br />事件 · 策略 · 命令 · 升级</small>
+              <small>9443 · Bearer<br />{t('事件 · 策略 · 命令 · 升级')}</small>
             </div>
 
             <div className="arch-col">
               <span className="arch-label">CONTROL PLANE</span>
               <div className="arch-node arch-node-wide">
-                <strong>Go 控制面</strong>
-                <span>自托管 · PostgreSQL 权威存储</span>
+                <strong>{t('Go 控制面')}</strong>
+                <span>{t('自托管 · PostgreSQL 权威存储')}</span>
                 <div className="arch-inner">
                   <div>
                     <b>REST API</b>
-                    <small>浏览器请求</small>
+                    <small>{t('浏览器请求')}</small>
                   </div>
                   <div>
                     <b>Agent gRPC</b>
@@ -104,11 +104,11 @@ export default function Architecture() {
                   </div>
                   <div>
                     <b>Worker</b>
-                    <small>评估 · 清理 · 导出</small>
+                    <small>{t('评估 · 清理 · 导出')}</small>
                   </div>
                   <div>
                     <b>PostgreSQL</b>
-                    <small>不发布宿主端口</small>
+                    <small>{t('不发布宿主端口')}</small>
                   </div>
                 </div>
               </div>
@@ -117,18 +117,18 @@ export default function Architecture() {
             <div className="arch-link">
               <span>REST</span>
               <i aria-hidden="true" />
-              <small>经 web 反代<br />查询 · 发布 · 审计</small>
+              <small>{t('经 web 反代')}<br />{t('查询 · 发布 · 审计')}</small>
             </div>
 
             <div className="arch-col">
               <span className="arch-label">CONSOLE</span>
               <div className="arch-node">
-                <strong>Web 控制台</strong>
+                <strong>{t('Web 控制台')}</strong>
                 <span>React · Ant Design Pro</span>
                 <ul>
-                  <li>AI BOM 与风险视图</li>
-                  <li>策略与响应动作</li>
-                  <li>会话与审计检索</li>
+                  <li>{t('AI BOM 与风险视图')}</li>
+                  <li>{t('策略与响应动作')}</li>
+                  <li>{t('会话与审计检索')}</li>
                 </ul>
               </div>
             </div>
@@ -138,29 +138,29 @@ export default function Architecture() {
           <div className="arch-optional">
             <div className="arch-optional-head">
               <span>OPTIONAL / SEPARATE BOUNDARIES</span>
-              <p>以下组件不随默认 Compose 启动，按需独立部署。</p>
+              <p>{t('以下组件不随默认 Compose 启动，按需独立部署。')}</p>
             </div>
             <div className="arch-optional-grid">
               <div className="arch-node arch-optional-node">
                 <div className="arch-optional-title">
                   <strong>AI Gateway</strong>
-                  <span>独立 profile · :8443</span>
+                  <span>{t('独立 profile · :8443')}</span>
                 </div>
                 <ul>
-                  <li>同源码 / 同镜像的独立进程，从控制面拉取签名 Bundle</li>
-                  <li>代理模型请求与响应，执行 DLP、路由与访问控制</li>
-                  <li>只覆盖实际经过网关的流量</li>
+                  <li>{t('同源码 / 同镜像的独立进程，从控制面拉取签名 Bundle')}</li>
+                  <li>{t('代理模型请求与响应，执行 DLP、路由与访问控制')}</li>
+                  <li>{t('只覆盖实际经过网关的流量')}</li>
                 </ul>
               </div>
               <div className="arch-node arch-optional-node">
                 <div className="arch-optional-title">
                   <strong>Sandbox Manager / Worker</strong>
-                  <span>独立隔离节点 · mTLS</span>
+                  <span>{t('独立隔离节点 · mTLS')}</span>
                 </div>
                 <ul>
-                  <li>API 经 mTLS 调用 Manager；Worker 只接受 Manager 请求</li>
-                  <li>默认 runc 容器，可按请求使用 Kata 微虚拟机</li>
-                  <li>不可信 Skill 默认无网络，任务结束即销毁</li>
+                  <li>{t('API 经 mTLS 调用 Manager；Worker 只接受 Manager 请求')}</li>
+                  <li>{t('默认 runc 容器，可按请求使用 Kata 微虚拟机')}</li>
+                  <li>{t('不可信 Skill 默认无网络，任务结束即销毁')}</li>
                 </ul>
               </div>
             </div>
@@ -173,19 +173,19 @@ export default function Architecture() {
               {facts.map((fact) => (
                 <li key={fact}>
                   <LockIcon />
-                  <span>{fact}</span>
+                  <span>{t(fact)}</span>
                 </li>
               ))}
             </ul>
             <div className="arch-side">
-              <p className="arch-local-title">Compose 默认端口</p>
+              <p className="arch-local-title">{t('Compose 默认端口')}</p>
               <dl>
                 <div>
-                  <dt>控制台</dt>
+                  <dt>{t('控制台')}</dt>
                   <dd>:8081</dd>
                 </div>
                 <div>
-                  <dt>API（仅内网）</dt>
+                  <dt>{t('API（仅内网）')}</dt>
                   <dd>:8080</dd>
                 </div>
                 <div>
@@ -193,13 +193,13 @@ export default function Architecture() {
                   <dd>:9443</dd>
                 </div>
                 <div>
-                  <dt>Gateway（可选）</dt>
+                  <dt>{t('Gateway（可选）')}</dt>
                   <dd>:8443</dd>
                 </div>
               </dl>
-              <p className="arch-port-note">以上为 Compose 端口；直接运行源码时控制台为 8000、Agent gRPC 为 9444。</p>
+              <p className="arch-port-note">{t('以上为 Compose 端口；直接运行源码时控制台为 8000、Agent gRPC 为 9444。')}</p>
               <a href={site.deployment} target="_blank" rel="noreferrer" className="text-link">
-                阅读部署架构
+                {t('阅读部署架构')}
                 <ArrowUpRight />
               </a>
             </div>

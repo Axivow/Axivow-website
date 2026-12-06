@@ -6,6 +6,7 @@ import Capabilities from './sections/Capabilities';
 import Architecture from './sections/Architecture';
 import QuickStart from './sections/QuickStart';
 import Footer from './sections/Footer';
+import { LocaleProvider } from './i18n';
 
 export default function App() {
   useEffect(() => {
@@ -29,7 +30,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <LocaleProvider>
       <Nav />
       <main id="main">
         <Hero />
@@ -41,6 +42,6 @@ export default function App() {
         <Architecture />
       </main>
       <Footer />
-    </>
+    </LocaleProvider>
   );
 }

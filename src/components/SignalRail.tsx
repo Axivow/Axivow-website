@@ -1,3 +1,5 @@
+import { useLocale } from '../i18n';
+
 const nodes = [
   { num: '01', title: '发现', desc: 'Agent、Skill、MCP、Prompt 与模型地址进入 AI BOM' },
   { num: '02', title: '检测', desc: '规则、AST 与 AI 语义分析，结论带行级证据' },
@@ -6,13 +8,14 @@ const nodes = [
 ];
 
 export default function SignalRail() {
+  const { t } = useLocale();
   return (
-    <ol className="signal-rail" aria-label="Axivow 工作链路">
+    <ol className="signal-rail" aria-label={t('Axivow 工作链路')}>
       {nodes.map((node) => (
         <li key={node.num}>
           <span className="signal-num">{node.num}</span>
-          <strong>{node.title}</strong>
-          <span className="signal-desc">{node.desc}</span>
+          <strong>{t(node.title)}</strong>
+          <span className="signal-desc">{t(node.desc)}</span>
         </li>
       ))}
     </ol>

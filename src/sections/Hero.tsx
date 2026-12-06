@@ -7,11 +7,13 @@ import WebThreads from '../components/reactbits/WebThreads';
 import HeroConsole from '../components/HeroConsole';
 import SignalRail from '../components/SignalRail';
 import { ArrowRight, PulseIcon } from '../components/icons';
+import { useLocale } from '../i18n';
 
 const titleFrom = { opacity: 0, y: 46, filter: 'blur(10px)' };
 const titleTo = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
 export default function Hero() {
+  const { t } = useLocale();
   return (
     <section className="hero" id="top">
       <div className="hero-aurora" aria-hidden="true">
@@ -66,10 +68,10 @@ export default function Hero() {
             </p>
           </AnimatedContent>
 
-          <h1 className="hero-title" aria-label="让 AI 放手去做，让风险止步于前。">
+          <h1 className="hero-title" aria-label={t('让 AI 放手去做，让风险止步于前。')}>
             <span className="hero-line" aria-hidden="true">
               <SplitText
-                text="让 AI 放手去做"
+                text={t('让 AI 放手去做')}
                 tag="span"
                 splitType="chars"
                 effect="blur"
@@ -85,7 +87,7 @@ export default function Hero() {
             </span>
             <span className="hero-line hero-line-accent" aria-hidden="true">
               <SplitText
-                text="让风险止步于前。"
+                text={t('让风险止步于前。')}
                 tag="span"
                 splitType="chars"
                 effect="blur"
@@ -103,7 +105,7 @@ export default function Hero() {
 
           <AnimatedContent trigger="mount" distance={26} duration={0.8} delay={0.55} blur={5}>
             <p className="hero-sub">
-              {'面向企业 AI 安全治理，统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。'}
+              {t('面向企业 AI 安全治理，统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。')}
             </p>
 
             <div className="hero-actions">
@@ -127,20 +129,20 @@ export default function Hero() {
                 textColor="#f4f8ff"
                 borderColor="rgba(141, 243, 220, 0.28)"
               >
-                开始自托管部署
+                {t('开始自托管部署')}
                 <ArrowRight />
               </StarBorder>
               <a className="button hero-ghost" href="#demo">
                 <PulseIcon />
-                看一条团队工作流
+                {t('看一条团队工作流')}
               </a>
             </div>
 
-            <ul className="hero-meta" aria-label="产品要点">
-              <li>Docker Compose 自托管</li>
-              <li>数据留在自己环境</li>
+            <ul className="hero-meta" aria-label={t('产品要点')}>
+              <li>{t('Docker Compose 自托管')}</li>
+              <li>{t('数据留在自己环境')}</li>
               <li>macOS / Windows / Linux</li>
-              <li>审计日志可查询</li>
+              <li>{t('审计日志可查询')}</li>
             </ul>
           </AnimatedContent>
         </div>

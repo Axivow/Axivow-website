@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import { CheckIcon, ArrowRight } from '../components/icons';
+import { useLocale } from '../i18n';
 
 type StepId = 'onboard' | 'inventory' | 'assess' | 'data' | 'alert';
 
@@ -143,6 +144,7 @@ function randomToken() {
 
 function OnboardStep() {
   const [code, setCode] = useState('AXW-7F3K-9Q2M');
+  const { t } = useLocale();
 
   const regenerate = () => {
     setCode(`AXW-${randomToken()}-${randomToken()}`);
@@ -152,21 +154,21 @@ function OnboardStep() {
     <div className="step-body">
       <div className="panel-title">
         <div>
-          <span className="crumb">AI BOM / 终端</span>
-          <h3>终端资产</h3>
+          <span className="crumb">{t('AI BOM / 终端')}</span>
+          <h3>{t('终端资产')}</h3>
         </div>
-        <span className="demo-tag">演示数据</span>
+        <span className="demo-tag">{t('演示数据')}</span>
       </div>
 
-      <div className="table-wrap" role="region" aria-label="终端资产表" tabIndex={0}>
+      <div className="table-wrap" role="region" aria-label={t('终端资产表')} tabIndex={0}>
         <table className="dtable">
           <thead>
             <tr>
-              <th scope="col">端点</th>
-              <th scope="col">系统</th>
+              <th scope="col">{t('端点')}</th>
+              <th scope="col">{t('系统')}</th>
               <th scope="col">AI Agent</th>
-              <th scope="col">组件</th>
-              <th scope="col">状态</th>
+              <th scope="col">{t('组件')}</th>
+              <th scope="col">{t('状态')}</th>
             </tr>
           </thead>
           <tbody>
@@ -176,7 +178,7 @@ function OnboardStep() {
               <td>Claude Code</td>
               <td>18</td>
               <td>
-                <span className="badge badge-ok">在线</span>
+                <span className="badge badge-ok">{t('在线')}</span>
               </td>
             </tr>
             <tr>
@@ -185,7 +187,7 @@ function OnboardStep() {
               <td>Codex</td>
               <td>12</td>
               <td>
-                <span className="badge badge-ok">在线</span>
+                <span className="badge badge-ok">{t('在线')}</span>
               </td>
             </tr>
             <tr>
@@ -194,7 +196,7 @@ function OnboardStep() {
               <td>Cline</td>
               <td>6</td>
               <td>
-                <span className="badge badge-muted">已注册</span>
+                <span className="badge badge-muted">{t('已注册')}</span>
               </td>
             </tr>
           </tbody>
@@ -203,13 +205,13 @@ function OnboardStep() {
 
       <div className="install-card">
         <div>
-          <strong>注册并安装 Agent</strong>
-          <p>默认使用可复用、可轮换的安装密钥；一次性注册码默认 15 分钟有效。安装命令在控制台内按系统生成。</p>
+          <strong>{t('注册并安装 Agent')}</strong>
+          <p>{t('默认使用可复用、可轮换的安装密钥；一次性注册码默认 15 分钟有效。安装命令在控制台内按系统生成。')}</p>
         </div>
         <div className="reg-code" aria-live="polite">
           <code>{code}</code>
           <button type="button" className="text-button" onClick={regenerate}>
-            重新生成
+            {t('重新生成')}
           </button>
         </div>
       </div>
@@ -219,6 +221,7 @@ function OnboardStep() {
 
 function InventoryStep() {
   const [filter, setFilter] = useState<TypeFilter>('全部');
+  const { t } = useLocale();
   const filters: TypeFilter[] = ['全部', 'Skill', 'MCP', 'Prompt', 'Hook'];
   const rows = components.filter((row) => filter === '全部' || row.type === filter);
 
@@ -226,13 +229,13 @@ function InventoryStep() {
     <div className="step-body">
       <div className="panel-title">
         <div>
-          <span className="crumb">AI BOM / 资产台账</span>
-          <h3>已发现的组件</h3>
+          <span className="crumb">{t('AI BOM / 资产台账')}</span>
+          <h3>{t('已发现的组件')}</h3>
         </div>
-        <span className="demo-tag">演示数据</span>
+        <span className="demo-tag">{t('演示数据')}</span>
       </div>
 
-      <div className="filter-row" role="group" aria-label="按组件类型筛选">
+      <div className="filter-row" role="group" aria-label={t('按组件类型筛选')}>
         {filters.map((item) => {
           const count =
             item === '全部' ? components.length : components.filter((row) => row.type === item).length;
@@ -244,22 +247,22 @@ function InventoryStep() {
               aria-pressed={filter === item}
               onClick={() => setFilter(item)}
             >
-              {item}
+              {t(item)}
               <span>{count}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="table-wrap" role="region" aria-label="已发现组件表" tabIndex={0}>
+      <div className="table-wrap" role="region" aria-label={t('已发现组件表')} tabIndex={0}>
         <table className="dtable">
           <thead>
             <tr>
-              <th scope="col">组件</th>
-              <th scope="col">类型</th>
-              <th scope="col">来源产品</th>
-              <th scope="col">观测终端</th>
-              <th scope="col">最近发现</th>
+              <th scope="col">{t('组件')}</th>
+              <th scope="col">{t('类型')}</th>
+              <th scope="col">{t('来源产品')}</th>
+              <th scope="col">{t('观测终端')}</th>
+              <th scope="col">{t('最近发现')}</th>
             </tr>
           </thead>
           <tbody>
@@ -270,8 +273,8 @@ function InventoryStep() {
                   <span className="type-tag">{row.type}</span>
                 </td>
                 <td>{row.product}</td>
-                <td>{row.endpoints}</td>
-                <td className="muted-cell">{row.seen}</td>
+                <td>{t(row.endpoints)}</td>
+                <td className="muted-cell">{t(row.seen)}</td>
               </tr>
             ))}
           </tbody>
@@ -279,8 +282,7 @@ function InventoryStep() {
       </div>
 
       <p className="panel-note">
-        资产、会话、事件与策略使用统一模型；Claude Code、Codex、Cursor 等产品差异封装在各自
-        adapter 中。能力按产品与事件逐项上报，不支持的事件单独标注，不会被当作已支持。
+        {t('资产、会话、事件与策略使用统一模型；Claude Code、Codex、Cursor 等产品差异封装在各自 adapter 中。能力按产品与事件逐项上报，不支持的事件单独标注，不会被当作已支持。')}
       </p>
     </div>
   );
@@ -288,26 +290,27 @@ function InventoryStep() {
 
 function AssessStep() {
   const [open, setOpen] = useState<number | null>(0);
+  const { t } = useLocale();
 
   return (
     <div className="step-body">
       <div className="panel-title">
         <div>
-          <span className="crumb">安全检测 / Skill 检测</span>
+          <span className="crumb">{t('安全检测 / Skill 检测')}</span>
           <h3>release-notes-helper</h3>
         </div>
-        <span className="demo-tag">演示数据</span>
+        <span className="demo-tag">{t('演示数据')}</span>
       </div>
 
       <div className="report-head">
         <div>
           <span className="report-score">4</span>
-          <span className="report-level">严重 2 · 高危 2</span>
+          <span className="report-level">{t('严重 2 · 高危 2')}</span>
         </div>
         <p>
-          来源 design-lab-01 · v2.1.0 · AI 语义分析已完成
+          {t('来源 design-lab-01 · v2.1.0 · AI 语义分析已完成')}
           <br />
-          <span>沙箱未执行；结论保留原文行级证据，检测结果不等于安全证明。</span>
+          <span>{t('沙箱未执行；结论保留原文行级证据，检测结果不等于安全证明。')}</span>
         </p>
       </div>
 
@@ -322,19 +325,19 @@ function AssessStep() {
                 aria-expanded={expanded}
                 onClick={() => setOpen(expanded ? null : index)}
               >
-                <span className={`level level-${finding.tone}`}>{finding.severity}</span>
+                <span className={`level level-${finding.tone}`}>{t(finding.severity)}</span>
                 <span className="finding-main">
-                  <strong>{finding.rule}</strong>
-                  <small>{finding.summary}</small>
+                  <strong>{t(finding.rule)}</strong>
+                  <small>{t(finding.summary)}</small>
                 </span>
                 <span className="finding-loc mono-cell">{finding.location}</span>
                 <span className="finding-toggle" aria-hidden="true">
-                  {expanded ? '收起' : '查看证据'}
+                  {expanded ? t('收起') : t('查看证据')}
                 </span>
               </button>
               {expanded ? (
                 <pre className="evidence">
-                  <code>{finding.evidence}</code>
+                  <code>{t(finding.evidence)}</code>
                 </pre>
               ) : null}
             </li>
@@ -343,8 +346,8 @@ function AssessStep() {
       </ul>
 
       <div className="assess-foot">
-        <span className="badge badge-warn">未执行沙箱</span>
-        <p>未进行隔离沙箱评测时，页面标注「未执行沙箱」，不把「未检查」当作通过。</p>
+        <span className="badge badge-warn">{t('未执行沙箱')}</span>
+        <p>{t('未进行隔离沙箱评测时，页面标注「未执行沙箱」，不把「未检查」当作通过。')}</p>
       </div>
     </div>
   );
@@ -369,38 +372,39 @@ const dlpOutcomes: Record<DlpMode, { tag: string; text: string }> = {
 
 function DataStep() {
   const [mode, setMode] = useState<DlpMode>('redact');
+  const { t } = useLocale();
   const outcome = dlpOutcomes[mode];
 
   return (
     <div className="step-body">
       <div className="panel-title">
         <div>
-          <span className="crumb">运行时安全 / 敏感数据事件</span>
-          <h3>凭据命中与处置</h3>
+          <span className="crumb">{t('运行时安全 / 敏感数据事件')}</span>
+          <h3>{t('凭据命中与处置')}</h3>
         </div>
-        <span className="demo-tag">演示数据</span>
+        <span className="demo-tag">{t('演示数据')}</span>
       </div>
 
       <div className="dlp-event">
         <div className="dlp-head">
           <span className="dlp-cat">cloud.aws_access_key</span>
-          <span className="level level-high">高</span>
-          <span className="dlp-loc">工具调用前 · PreToolUse · tool_input.command</span>
+          <span className="level level-high">{t('高')}</span>
+          <span className="dlp-loc">{t('工具调用前 · PreToolUse · tool_input.command')}</span>
         </div>
-        <code className="dlp-snippet">echo [已脱敏:cloud.aws_access_key] &gt; /tmp/release.log</code>
-        <p className="dlp-meta">design-lab-01 · Claude Code · 累计命中 3 次</p>
+        <code className="dlp-snippet">{t('echo [已脱敏:cloud.aws_access_key] > /tmp/release.log')}</code>
+        <p className="dlp-meta">{t('design-lab-01 · Claude Code · 累计命中 3 次')}</p>
       </div>
 
       <div className="mode-row">
-        <span className="mode-label">处置方式</span>
-        <div className="segmented" role="group" aria-label="敏感数据处置方式">
+        <span className="mode-label">{t('处置方式')}</span>
+        <div className="segmented" role="group" aria-label={t('敏感数据处置方式')}>
           <button
             type="button"
             className={mode === 'observe' ? 'is-active' : ''}
             aria-pressed={mode === 'observe'}
             onClick={() => setMode('observe')}
           >
-            观察 Observe
+            {t('观察 Observe')}
           </button>
           <button
             type="button"
@@ -408,7 +412,7 @@ function DataStep() {
             aria-pressed={mode === 'redact'}
             onClick={() => setMode('redact')}
           >
-            改写 Redact
+            {t('改写 Redact')}
           </button>
           <button
             type="button"
@@ -416,34 +420,33 @@ function DataStep() {
             aria-pressed={mode === 'block'}
             onClick={() => setMode('block')}
           >
-            拦截 Block
+            {t('拦截 Block')}
           </button>
         </div>
       </div>
 
       <div className={`dlp-outcome is-${mode}`} aria-live="polite">
-        <span className="dlp-tag">{outcome.tag}</span>
-        <p>{outcome.text}</p>
+        <span className="dlp-tag">{t(outcome.tag)}</span>
+        <p>{t(outcome.text)}</p>
       </div>
 
-      <div className="dlp-cats" aria-label="其他敏感分类">
+      <div className="dlp-cats" aria-label={t('其他敏感分类')}>
         <span>
-          邮箱 <b>12</b>
+          {t('邮箱')} <b>12</b>
         </span>
         <span>
-          密码 <b>7</b>
+          {t('密码')} <b>7</b>
         </span>
         <span>
           cloud.github_token <b>4</b>
         </span>
         <span>
-          API 密钥 <b>3</b>
+          {t('API 密钥')} <b>3</b>
         </span>
       </div>
 
       <p className="panel-note">
-        观察只记录 would_block / would_redact，不拦截或改写；改写与拦截在拦截模式下执行，
-        命中与回执写入会话和审计。
+        {t('观察只记录 would_block / would_redact，不拦截或改写；改写与拦截在拦截模式下执行，命中与回执写入会话和审计。')}
       </p>
     </div>
   );
@@ -500,16 +503,17 @@ const alerts: AlertItem[] = [
 
 function AlertStep() {
   const [selected, setSelected] = useState(0);
+  const { t } = useLocale();
   const alert = alerts[selected];
 
   return (
     <div className="step-body">
       <div className="panel-title">
         <div>
-          <span className="crumb">运行时安全 / 运行时告警</span>
-          <h3>告警队列与研判</h3>
+          <span className="crumb">{t('运行时安全 / 运行时告警')}</span>
+          <h3>{t('告警队列与研判')}</h3>
         </div>
-        <span className="demo-tag">演示数据</span>
+        <span className="demo-tag">{t('演示数据')}</span>
       </div>
 
       <div className="alert-list">
@@ -522,46 +526,46 @@ function AlertStep() {
             onClick={() => setSelected(index)}
           >
             <span className="alert-main">
-              <strong>{item.title}</strong>
-              <small>{item.kind}</small>
+              <strong>{t(item.title)}</strong>
+              <small>{t(item.kind)}</small>
             </span>
-            <span className={`alert-chip is-${item.tone}`}>{item.verdict}</span>
-            <span className={`alert-chip is-${item.tone}`}>{item.mode}</span>
+            <span className={`alert-chip is-${item.tone}`}>{t(item.verdict)}</span>
+            <span className={`alert-chip is-${item.tone}`}>{t(item.mode)}</span>
           </button>
         ))}
       </div>
 
       <div className="alert-detail" aria-live="polite">
         <div className="alert-detail-head">
-          <span className={`alert-chip is-${alert.tone}`}>{alert.result}</span>
-          <small>策略与回执</small>
+          <span className={`alert-chip is-${alert.tone}`}>{t(alert.result)}</span>
+          <small>{t('策略与回执')}</small>
         </div>
         <div className="alert-grid">
           <div>
-            <span className="alert-k">AI 研判</span>
-            <strong className={`alert-v is-${alert.tone}`}>{alert.judge}</strong>
-            <p>{alert.judgeText}</p>
+            <span className="alert-k">{t('AI 研判')}</span>
+            <strong className={`alert-v is-${alert.tone}`}>{t(alert.judge)}</strong>
+            <p>{t(alert.judgeText)}</p>
           </div>
           <div>
-            <span className="alert-k">策略决定</span>
-            <strong className="alert-v">{alert.policy}</strong>
-            <p>{alert.policyText}</p>
+            <span className="alert-k">{t('策略决定')}</span>
+            <strong className="alert-v">{t(alert.policy)}</strong>
+            <p>{t(alert.policyText)}</p>
           </div>
           <div>
-            <span className="alert-k">实际结果</span>
-            <strong className={`alert-v is-${alert.tone}`}>{alert.actual}</strong>
-            <p>{alert.actualText}</p>
+            <span className="alert-k">{t('实际结果')}</span>
+            <strong className={`alert-v is-${alert.tone}`}>{t(alert.actual)}</strong>
+            <p>{t(alert.actualText)}</p>
           </div>
         </div>
         <ol className="alert-chain">
           {alert.chain.map((node) => (
-            <li key={node}>{node}</li>
+            <li key={node}>{t(node)}</li>
           ))}
         </ol>
       </div>
 
       <p className="panel-note">
-        告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空，不把「未检查」当作通过。
+        {t('告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空，不把「未检查」当作通过。')}
       </p>
     </div>
   );
@@ -572,6 +576,7 @@ export default function Demo() {
   const [horizontalTabs, setHorizontalTabs] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const didMount = useRef(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 980px)');
@@ -628,11 +633,11 @@ export default function Demo() {
               <span className="eyebrow-dot" aria-hidden="true" />
               PRODUCT WALKTHROUGH
             </p>
-            <h2 style={{ wordBreak: 'keep-all', textWrap: 'balance' }}>从开发环境接入，到 AI 风险实时阻断</h2>
+            <h2 style={{ wordBreak: 'keep-all', textWrap: 'balance' }}>{t('从开发环境接入，到 AI 风险实时阻断')}</h2>
             <p className="section-lead">
-              {'从企业 AI 资产接入开始，逐步完成 Agent、Skill、MCP 等资产发现与安全检测，识别潜在风险与敏感数据，并通过运行时检测实现风险告警与实时阻断。通过以下五个步骤，直观了解 Axivow 如何将 AI 资产纳入统一安全管理，并将风险识别、分析与处置贯穿 AI 运行全过程。'}
+              {t('从企业 AI 资产接入开始，逐步完成 Agent、Skill、MCP 等资产发现与安全检测，识别潜在风险与敏感数据，并通过运行时检测实现风险告警与实时阻断。通过以下五个步骤，直观了解 Axivow 如何将 AI 资产纳入统一安全管理，并将风险识别、分析与处置贯穿 AI 运行全过程。')}
               <br />
-              {'页面为可交互产品演示，所有数据均为虚构数据。'}
+              {t('页面为可交互产品演示，所有数据均为虚构数据。')}
             </p>
           </div>
         </AnimatedContent>
@@ -640,18 +645,18 @@ export default function Demo() {
         <AnimatedContent distance={30} duration={0.7} delay={0.04} blur={6} scale={0.98}>
           <div className="workflow-map">
             <span>
-              <b>起点</b> 一台开发机上的 Claude Code 端点
+              <b>{t('起点')}</b> {t('一台开发机上的 Claude Code 端点')}
             </span>
             <i aria-hidden="true" />
             <span>
-              <b>终点</b> 一次被阻断的调用 + 可查询的会话与审计记录
+              <b>{t('终点')}</b> {t('一次被阻断的调用 + 可查询的会话与审计记录')}
             </span>
           </div>
         </AnimatedContent>
 
         <div className="demo-shell">
           <AnimatedContent distance={80} direction="horizontal" reverse duration={0.95} blur={10} scale={0.95}>
-            <div className="demo-tabs" role="tablist" aria-label="产品演示步骤" aria-orientation={horizontalTabs ? 'horizontal' : 'vertical'}>
+            <div className="demo-tabs" role="tablist" aria-label={t('产品演示步骤')} aria-orientation={horizontalTabs ? 'horizontal' : 'vertical'}>
             {steps.map((step, index) => (
               <button
                 key={step.id}
@@ -670,8 +675,8 @@ export default function Demo() {
               >
                 <span className="demo-num">{step.num}</span>
                 <span className="demo-tab-text">
-                  <strong>{step.label}</strong>
-                  <small>{step.desc}</small>
+                  <strong>{t(step.label)}</strong>
+                  <small>{t(step.desc)}</small>
                 </span>
               </button>
             ))}
@@ -692,10 +697,10 @@ export default function Demo() {
                   <i />
                   <i />
                 </span>
-                <span>console.axivow.local / {steps[active].label}</span>
+                <span>console.axivow.local / {t(steps[active].label)}</span>
                 <span className="demo-chip">
                   <CheckIcon />
-                  可交互演示
+                  {t('可交互演示')}
                 </span>
               </div>
               <div key={steps[active].id} className="demo-screen">
@@ -708,8 +713,8 @@ export default function Demo() {
 
         <AnimatedContent distance={34} duration={0.75} blur={6}>
           <a className="demo-next" href="#start">
-            <span>下一步</span>
-            {' '}在自己的环境里部署
+            <span>{t('下一步')}</span>
+            {' '}{t('在自己的环境里部署')}
             <ArrowRight />
           </a>
         </AnimatedContent>

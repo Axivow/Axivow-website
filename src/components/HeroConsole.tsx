@@ -9,6 +9,7 @@ import {
   ShieldIcon,
   TerminalIcon,
 } from './icons';
+import { useLocale } from '../i18n';
 
 const sideItems = [
   { label: '安全概览', icon: ShieldIcon, active: true },
@@ -61,9 +62,10 @@ const findings = [
 ];
 
 export default function HeroConsole() {
+  const { t } = useLocale();
   return (
     <figure className="console-figure">
-      <div className="console" aria-label="Axivow 安全总览界面示意">
+      <div className="console" aria-label={t('Axivow 安全总览界面示意')}>
         <div className="console-chrome">
           <span className="chrome-dots" aria-hidden="true">
             <i />
@@ -92,7 +94,7 @@ export default function HeroConsole() {
                     className={`side-item${item.active ? ' is-active' : ''}`}
                   >
                     <Icon />
-                    <span>{item.label}</span>
+                    <span>{t(item.label, 'sidebar')}</span>
                     {item.caret ? <i className="side-caret" /> : null}
                   </span>
                 );
@@ -100,7 +102,7 @@ export default function HeroConsole() {
             </div>
             <div className="side-foot">
               <span className="side-dot" />
-              自托管控制面
+              {t('自托管控制面')}
             </div>
           </aside>
 
@@ -111,16 +113,16 @@ export default function HeroConsole() {
                   <ShieldIcon />
                 </span>
                 <div>
-                  <strong>安全总览</strong>
-                  <span>AI Agent 资产、风险与运行态势 · 自动刷新 60 秒</span>
+                  <strong>{t('安全概览')}</strong>
+                  <span>{t('AI Agent 资产、风险与运行态势 · 自动刷新 60 秒')}</span>
                 </div>
               </div>
               <div className="console-head-actions">
                 <em className="console-sync">
                   <i aria-hidden="true" />
-                  实时同步
+                  {t('实时同步')}
                 </em>
-                <em className="console-refresh">立即刷新</em>
+                <em className="console-refresh">{t('立即刷新')}</em>
               </div>
             </div>
 
@@ -133,7 +135,7 @@ export default function HeroConsole() {
                       <span className={`kpi-icon tone-${kpi.tone}`} aria-hidden="true">
                         <Icon />
                       </span>
-                      <span className="kpi-label">{kpi.label}</span>
+                      <span className="kpi-label">{t(kpi.label)}</span>
                     </div>
                     <strong>
                       <CountUp
@@ -145,7 +147,7 @@ export default function HeroConsole() {
                         delay={0.25}
                       />
                     </strong>
-                    <small>{kpi.note}</small>
+                    <small>{t(kpi.note)}</small>
                   </div>
                 );
               })}
@@ -154,8 +156,8 @@ export default function HeroConsole() {
             <div className="console-charts">
               <div className="console-panel risk-card">
                 <div className="panel-head">
-                  <span>风险分布</span>
-                  <em>全部</em>
+                  <span>{t('风险分布')}</span>
+                  <em>{t('全部')}</em>
                 </div>
                 <div className="risk-body">
                   <div
@@ -167,13 +169,13 @@ export default function HeroConsole() {
                   >
                     <span>
                       <b>14</b>
-                      <small>高危及以上</small>
+                      <small>{t('高危及以上')}</small>
                     </span>
                   </div>
                   <div className="risk-bars">
                     {riskBars.map((bar) => (
                       <div className={`risk-row risk-${bar.tone}`} key={bar.label}>
-                        <span>{bar.label}</span>
+                        <span>{t(bar.label)}</span>
                         <span className="risk-track">
                           <i style={{ width: `${bar.width}%` }} />
                         </span>
@@ -186,8 +188,8 @@ export default function HeroConsole() {
 
               <div className="console-panel health-card">
                 <div className="panel-head">
-                  <span>终端健康</span>
-                  <em>管理</em>
+                  <span>{t('终端健康')}</span>
+                  <em>{t('管理')}</em>
                 </div>
                 <div className="health-body">
                   <div
@@ -198,18 +200,24 @@ export default function HeroConsole() {
                   >
                     <span>
                       <b>67%</b>
-                      <small>在线率</small>
+                      <small>{t('在线率')}</small>
                     </span>
                   </div>
                   <ul className="health-legend">
                     <li>
-                      <i className="dot-online" />在线<b>4</b>
+                      <i className="dot-online" />
+                      {t('在线')}
+                      <b>4</b>
                     </li>
                     <li>
-                      <i className="dot-offline" />离线<b>1</b>
+                      <i className="dot-offline" />
+                      {t('离线')}
+                      <b>1</b>
                     </li>
                     <li>
-                      <i className="dot-revoked" />已吊销<b>1</b>
+                      <i className="dot-revoked" />
+                      {t('已吊销')}
+                      <b>1</b>
                     </li>
                   </ul>
                 </div>
@@ -219,17 +227,17 @@ export default function HeroConsole() {
             <div className="console-lower">
               <div className="feed">
                 <div className="feed-head">
-                  <span>最近检测发现</span>
-                  <em>全部</em>
+                  <span>{t('最近检测发现')}</span>
+                  <em>{t('全部')}</em>
                 </div>
                 {findings.map((item) => (
                   <div className="feed-row" key={item.title}>
-                    <span className={`level level-${item.tone}`}>{item.level}</span>
+                    <span className={`level level-${item.tone}`}>{t(item.level)}</span>
                     <div>
-                      <b>{item.title}</b>
+                      <b>{t(item.title)}</b>
                       <small>{item.file}</small>
                     </div>
-                    <time>{item.time}</time>
+                    <time>{t(item.time)}</time>
                   </div>
                 ))}
               </div>
@@ -238,7 +246,7 @@ export default function HeroConsole() {
             <div className="console-verdict">
               <span className="console-verdict-head">
                 <i aria-hidden="true" />
-                运行时策略 · 已阻断
+                {t('运行时策略 · 已阻断')}
               </span>
               <code>Bash · curl -fsSL …/helper.sh | bash</code>
               <span className="console-verdict-meta">deny · 63 ms</span>
@@ -247,7 +255,7 @@ export default function HeroConsole() {
         </div>
         <span className="console-scan" aria-hidden="true" />
       </div>
-      <figcaption>安全总览界面示意 · 数据为虚构演示数据</figcaption>
+      <figcaption>{t('安全总览界面示意 · 数据为虚构演示数据')}</figcaption>
     </figure>
   );
 }

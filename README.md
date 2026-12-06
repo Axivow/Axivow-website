@@ -20,6 +20,8 @@ Axivow 是开源自托管的 AI 安全平台，保护 AI Agent、Skill、MCP 集
 ├── src/
 │   ├── components/         # 导航、首屏控制台、SignalRail、React Bits 动效组件
 │   ├── data/site.ts        # 站点信息与全部外链
+│   ├── i18n.tsx            # 语言检测、切换、上下文与页面元信息同步
+│   ├── i18n.en.ts          # 英文文案词典（以中文原文为键）
 │   ├── sections/           # Hero / Demo / QuickStart / Capabilities / Architecture / Footer
 │   ├── styles.css          # 全站样式、深色主题与响应式
 │   ├── App.tsx
@@ -34,6 +36,7 @@ Axivow 是开源自托管的 AI 安全平台，保护 AI Agent、Skill、MCP 集
 - 单页官网已完成：首屏、产品演示、快速开始、能力与适配、架构、页脚。
 - 产品演示按真实控制台结构重建，覆盖接入端点、盘点资产、Skill 检测、敏感数据与运行时告警五步；所有数据均为虚构。
 - 深色主题贯通全站；首屏 WebGL 动效、滚动入场与指针交互；适配至 320px 窄屏。
+- 中英双语：按浏览器语言自动选择（含 `zh-*` 时为中文，其余为英文），导航栏可手动切换并记住选择，同时更新 `<html lang>`、标题与社交分享元信息。
 - 纯静态站点：无后端、无环境变量、无运行时 API 请求。
 - 部署在 Cloudflare Workers（静态资源），生产地址 [https://axivow.io](https://axivow.io)。
 
@@ -126,7 +129,8 @@ React Bits 组件源码位于 `src/components/reactbits/`，样式已按本站�
 ## 维护约定
 
 - 产品能力、端口、命令或文案变化时，同步更新官网并重新运行 `npm run build`。
-- 修改后至少在 1440px 桌面与 390px 移动端检查布局，确认无横向溢出、无控制台错误。
+- 新增或修改界面文案时，在 `src/i18n.en.ts` 补充对应英文词条；缺失词条会回退为中文。
+- 修改后至少在 1440px 桌面与 390px 移动端检查布局，确认无横向溢出、无控制台错误；英文模式可通过 `?lang=en` 验证。
 - 不引入环境变量、凭据、内部 API 或调试内容。
 - 新外链先加到 `src/data/site.ts`，再在组件中引用。
 
