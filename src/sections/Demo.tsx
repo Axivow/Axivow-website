@@ -309,8 +309,6 @@ function AssessStep() {
         </div>
         <p>
           {t('来源 design-lab-01 · v2.1.0 · AI 语义分析已完成')}
-          <br />
-          <span>{t('沙箱未执行；结论保留原文行级证据，检测结果不等于安全证明。')}</span>
         </p>
       </div>
 
@@ -347,7 +345,6 @@ function AssessStep() {
 
       <div className="assess-foot">
         <span className="badge badge-warn">{t('未执行沙箱')}</span>
-        <p>{t('未进行隔离沙箱评测时，页面标注「未执行沙箱」，不把「未检查」当作通过。')}</p>
       </div>
     </div>
   );
@@ -565,7 +562,7 @@ function AlertStep() {
       </div>
 
       <p className="panel-note">
-        {t('告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空，不把「未检查」当作通过。')}
+        {t('告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空。')}
       </p>
     </div>
   );

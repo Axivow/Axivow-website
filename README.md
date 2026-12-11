@@ -2,7 +2,7 @@
 
 Axivow 官网源码，生产地址：[https://axivow.io](https://axivow.io)。
 
-Axivow 是开源自托管的 AI 安全平台，保护 AI Agent、Skill、MCP 集成与 Prompt，把资产发现、安全检测、运行时防护、访问控制与 AI Gateway 放在同一套治理平面。本仓库只包含官网，独立于主产品仓库构建与部署；产品、Agent 与控制面源码不在其中。
+Axivow 是开源自托管的 AIDR（AI Detection and Response，AI 检测与响应）平台，保护 AI Agent、Skill、MCP 集成与 Prompt，把资产发现、安全检测、运行时防护、访问控制与 AI Gateway 放在同一套治理平面。本仓库只包含官网，独立于主产品仓库构建与部署；产品、Agent 与控制面源码不在其中。
 
 ## 技术栈
 
@@ -37,6 +37,7 @@ Axivow 是开源自托管的 AI 安全平台，保护 AI Agent、Skill、MCP 集
 - 产品演示按真实控制台结构重建，覆盖接入端点、盘点资产、Skill 检测、敏感数据与运行时告警五步；所有数据均为虚构。
 - 深色主题贯通全站；首屏 WebGL 动效、滚动入场与指针交互；适配至 320px 窄屏。
 - 中英双语：按浏览器语言自动选择（含 `zh-*` 时为中文，其余为英文），导航栏可手动切换并记住选择，同时更新 `<html lang>`、标题与社交分享元信息。
+- SEO：AIDR 定位、Open Graph / Twitter 元信息、SoftwareApplication 与 WebSite 结构化数据、robots 与 sitemap。
 - 纯静态站点：无后端、无环境变量、无运行时 API 请求。
 - 部署在 Cloudflare Workers（静态资源），生产地址 [https://axivow.io](https://axivow.io)。
 
@@ -82,7 +83,7 @@ Cloudflare Workers（静态资源）配置，`wrangler.jsonc` 将 `dist/` 作为
 1. **首屏**：价值主张、CTA 与 3D 倾斜控制台；主按钮进入快速开始，次按钮进入产品演示。
 2. **产品演示**：五步可交互控制台示意，数据全部虚构。
 3. **快速开始**：Compose 启动、端点接入、第一条策略三步，附部署命令与源码构建说明。
-4. **能力与适配**：五类关键控制与十款 Agent 的接入方式。
+4. **能力与适配**：AIDR 的五类关键控制与十款 Agent 的接入方式。
 5. **架构**：端点 Agent、控制面、可选 Gateway 与 Sandbox 的边界和端口。
 6. **页脚**：文档、GitHub、Issues 与许可入口。
 

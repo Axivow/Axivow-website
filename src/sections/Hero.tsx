@@ -57,7 +57,7 @@ export default function Hero() {
             <p className="eyebrow hero-eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
               <DecryptedText
-                text="AXIVOW // AI SECURITY PLATFORM"
+                text="AXIVOW // AIDR PLATFORM"
                 speed={26}
                 maxIterations={16}
                 animateOn="view"
@@ -105,7 +105,7 @@ export default function Hero() {
 
           <AnimatedContent trigger="mount" distance={26} duration={0.8} delay={0.55} blur={5}>
             <p className="hero-sub">
-              {t('面向企业 AI 安全治理，统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。')}
+              {t('Axivow 是开源自托管的 AIDR（AI 检测与响应）平台，面向企业 AI 安全治理：统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。')}
             </p>
 
             <div className="hero-actions">
@@ -134,7 +134,7 @@ export default function Hero() {
               </StarBorder>
               <a className="button hero-ghost" href="#demo">
                 <PulseIcon />
-                {t('看一条团队工作流')}
+                {t('看一个真实场景')}
               </a>
             </div>
 

@@ -43,7 +43,7 @@ export default function Footer() {
               <img src="/logo-mark.webp" alt="" width={30} height={30} />
               <span>Axivow</span>
             </a>
-            <p>{t('统一、开源自托管的 AI 安全平台。保护 Agent、Skill、MCP 集成与 Prompt。')}</p>
+            <p>{t('统一、开源自托管的 AIDR 平台。保护 Agent、Skill、MCP 集成与 Prompt。')}</p>
             <a className="footer-github" href={site.github} target="_blank" rel="noreferrer">
               <GithubIcon />
               UzJu/Axivow

@@ -24,23 +24,23 @@ type MetaCopy = {
 
 const metaCopy: Record<Locale, MetaCopy> = {
   zh: {
-    title: 'Axivow — 开源、自托管的 AI 安全平台',
+    title: 'Axivow — 开源自托管的 AIDR 平台｜AI 安全检测与响应',
     description:
-      'Axivow 是开源自托管的 AI 安全平台，面向企业 AI 安全治理：统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断，所有安全判定与审计数据留存在企业自有环境。',
-    ogTitle: 'Axivow — 开源、自托管的 AI 安全平台',
+      'Axivow 是开源自托管的 AIDR（AI 检测与响应）平台，统一发现并检测 Agent、Skill、MCP 与 Prompt 风险，在运行时阻断高风险调用，数据留在企业自有环境。',
+    ogTitle: 'Axivow — 开源自托管的 AIDR 平台｜AI 安全检测与响应',
     ogDescription:
-      '面向企业 AI 安全治理，统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断；开源自托管，安全判定与审计数据留在企业自有环境。',
-    ogImageAlt: 'Axivow 首屏：让 AI 放手去做，让风险止步于前。',
+      '开源自托管的 AIDR（AI 检测与响应）平台，统一发现并检测 Agent、Skill、MCP 与 Prompt 风险，运行时阻断高风险调用；安全判定与审计数据留在企业自有环境。',
+    ogImageAlt: 'Axivow 首屏：开源自托管的 AIDR 平台。让 AI 放手去做，让风险止步于前。',
     ogLocale: 'zh_CN',
   },
   en: {
-    title: 'Axivow — Open-source, self-hosted AI security platform',
+    title: 'Axivow — Open-source, self-hosted AIDR platform',
     description:
-      'Axivow is an open-source, self-hosted AI security platform for enterprise AI security governance: discover Agents, Skills, MCP servers, and Prompts, with static security scanning, runtime behavior analysis, and real-time blocking of high-risk calls. All security decisions and audit data stay in your own environment.',
-    ogTitle: 'Axivow — Open-source, self-hosted AI security platform',
+      'Axivow is an open-source, self-hosted AIDR platform: discover AI Agents, Skills, MCP servers, and Prompts, detect risk, and block high-risk calls at runtime.',
+    ogTitle: 'Axivow — Open-source, self-hosted AIDR platform',
     ogDescription:
-      'Enterprise AI security governance: discover Agents, Skills, MCP servers, and Prompts, with static scanning, runtime behavior analysis, and real-time blocking. Open-source and self-hosted, with security decisions and audit data kept in your environment.',
-    ogImageAlt: 'Axivow hero: Let AI go all out. Keep risk at bay.',
+      'Open-source, self-hosted AIDR for AI security: discover Agents, Skills, MCP servers, and Prompts, detect risk, and block high-risk calls at runtime—with audit data kept in your environment.',
+    ogImageAlt: 'Axivow: an open-source, self-hosted AIDR platform. Let AI go all out. Keep risk at bay.',
     ogLocale: 'en_US',
   },
 };
@@ -118,6 +118,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
     setMeta('meta[name="description"]', copy.description);
     setMeta('meta[property="og:locale"]', copy.ogLocale);
+    setMeta(
+      'meta[property="og:locale:alternate"]',
+      locale === 'en' ? 'zh_CN' : 'en_US',
+    );
     setMeta('meta[property="og:title"]', copy.ogTitle);
     setMeta('meta[property="og:description"]', copy.ogDescription);
     setMeta('meta[property="og:image:alt"]', copy.ogImageAlt);

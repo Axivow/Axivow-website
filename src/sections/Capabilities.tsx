@@ -224,7 +224,7 @@ export default function Capabilities() {
               <span className="eyebrow-dot" aria-hidden="true" />
               CONTROLS
             </p>
-            <h2><span className="keep-together">{t('五类关键控制')}</span>{t('，')}<span className="keep-together">{t('覆盖从资产到出口')}</span></h2>
+            <h2><span className="keep-together">{t('AIDR 的五类关键控制')}</span>{t('，')}<span className="keep-together">{t('覆盖从资产到出口')}</span></h2>
             <p className="section-lead">
               {t('不是功能清单，而是五类控制在实际运行中留下的结果。')}
             </p>
@@ -232,7 +232,7 @@ export default function Capabilities() {
         </AnimatedContent>
 
         <AnimatedContent distance={36} duration={0.8} blur={8} scale={0.98}>
-          <ul className="cap-flow" aria-label={t('五类关键控制')}>
+          <ul className="cap-flow" aria-label={t('AIDR 的五类关键控制')}>
             {capabilities.map((item) => {
               const Icon = item.icon;
               return (

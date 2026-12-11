@@ -32,10 +32,10 @@ export const en: Record<string, string> = {
   '让 AI 放手去做，让风险止步于前。': 'Let AI go all out. Keep risk at bay.',
   '让 AI 放手去做': 'Let AI go all out.',
   '让风险止步于前。': 'Keep risk at bay.',
-  '面向企业 AI 安全治理，统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。':
-    'Built for enterprise AI security governance: discover Agents, Skills, MCP servers, and Prompts in one place, with static security scanning, runtime behavior analysis, and real-time blocking of high-risk calls. Every security decision and audit record stays in your own environment—so AI risk is visible, controllable, and traceable.',
+  'Axivow 是开源自托管的 AIDR（AI 检测与响应）平台，面向企业 AI 安全治理：统一发现 Agent、Skill、MCP 与 Prompt，覆盖静态安全检测、运行时行为分析与高风险调用实时阻断。所有安全判定与审计数据留存在企业自有环境，实现 AI 风险可见、可控、可追溯。':
+    'Axivow is an open-source, self-hosted AIDR (AI Detection and Response) platform built for enterprise AI security governance: discover Agents, Skills, MCP servers, and Prompts in one place, with static security scanning, runtime behavior analysis, and real-time blocking of high-risk calls. Every security decision and audit record stays in your own environment—so AI risk is visible, controllable, and traceable.',
   '开始自托管部署': 'Start self-hosting',
-  '看一条团队工作流': 'See it in action',
+  '看一个真实场景': 'See a real-world scenario',
   '产品要点': 'Product highlights',
   'Docker Compose 自托管': 'Self-hosted with Docker Compose',
   '数据留在自己环境': 'Data stays in your environment',
@@ -52,8 +52,8 @@ export const en: Record<string, string> = {
     'Single-host Docker Compose, three steps to your first endpoint. Source and deployment docs are on GitHub.',
   '在 GitHub 查看源码': 'View source on GitHub',
   '返回顶部': 'Back to top',
-  '统一、开源自托管的 AI 安全平台。保护 Agent、Skill、MCP 集成与 Prompt。':
-    'A unified, open-source, self-hosted AI security platform. Protects Agents, Skills, MCP integrations, and Prompts.',
+  '统一、开源自托管的 AIDR 平台。保护 Agent、Skill、MCP 集成与 Prompt。':
+    'A unified, open-source, self-hosted AIDR platform. Protects Agents, Skills, MCP integrations, and Prompts.',
   '产品': 'Product',
   '资源': 'Resources',
   '项目': 'Project',
@@ -232,13 +232,9 @@ export const en: Record<string, string> = {
   '严重 2 · 高危 2': '2 critical · 2 high',
   '来源 design-lab-01 · v2.1.0 · AI 语义分析已完成':
     'Source design-lab-01 · v2.1.0 · AI semantic analysis complete',
-  '沙箱未执行；结论保留原文行级证据，检测结果不等于安全证明。':
-    'Sandbox not executed; findings retain line-level evidence from the source. A scan result is not proof of safety.',
   '收起': 'Collapse',
   '查看证据': 'View evidence',
   '未执行沙箱': 'Sandbox not executed',
-  '未进行隔离沙箱评测时，页面标注「未执行沙箱」，不把「未检查」当作通过。':
-    'When no isolated sandbox evaluation has run, the page marks “Sandbox not executed” and does not treat “not checked” as passing.',
 
   // Demo sensitive data
   '运行时安全 / 敏感数据事件': 'Runtime security / Sensitive data events',
@@ -312,8 +308,8 @@ export const en: Record<string, string> = {
   'AI 研判': 'AI assessment',
   '策略决定': 'Policy decision',
   '实际结果': 'Actual result',
-  '告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空，不把「未检查」当作通过。':
-    'Start with the AI assessment, policy decision, and actual result. Unobservable fields stay empty, and “not checked” is not treated as passing.',
+  '告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空。':
+    'Start with the AI assessment, policy decision, and actual result. Unobservable fields stay empty.',
 
   // Demo shell and intro
   '从开发环境接入，到 AI 风险实时阻断':
@@ -375,7 +371,7 @@ export const en: Record<string, string> = {
   '[已脱敏:…]': '[redacted:…]',
   '模型': 'Model',
   'DLP · 路由 · 访问控制': 'DLP · Routing · Access control',
-  '五类关键控制': 'Five key controls',
+  'AIDR 的五类关键控制': 'Five AIDR controls',
   '，': ', ',
   '覆盖从资产到出口': 'from assets to egress',
   '不是功能清单，而是五类控制在实际运行中留下的结果。':
