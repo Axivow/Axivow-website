@@ -35,7 +35,7 @@ const capabilities: {
     stage: '盘点资产',
     promise: '不用逐台登录，就能看清每台机器上的 Agent、Skill、MCP 与模型地址。',
     how: '端点扫描 Agent、Skill、MCP、Prompt、Hook 与模型地址，记录来源与证据，跨端点归集为统一台账。',
-    meta: '资产模型不随具体产品变化',
+    meta: '统一资产模型，跨产品一致',
     accent: 'rgba(61, 59, 243, 0.16)',
     art: 'bom',
   },
@@ -291,7 +291,7 @@ export default function Capabilities() {
                 <span className="eyebrow-dot" aria-hidden="true" />
                 AGENT COVERAGE
               </p>
-              <h3>{t('十款 Agent 全部支持，控制面')}<span className="keep-together">{t('不绑定具体产品')}</span></h3>
+              <h3>{t('十款 Agent 全部支持，')}<span className="keep-together">{t('一套控制面集中管理')}</span></h3>
               <p className="adapter-lead">
                 {t('首批深度适配 Claude Code；Codex、Cursor、Cline、Hermes、OpenClaw、Qoder、WorkBuddy、Kilo Code 与 DeepSeek Harness 通过各自的 Hook、插件或 bridge 接入。资产、会话、策略与审计共用同一套模型。')}
               </p>

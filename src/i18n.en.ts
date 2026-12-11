@@ -338,7 +338,7 @@ export const en: Record<string, string> = {
     'See the Agents, Skills, MCP servers, and model endpoints on every machine without logging in to each one.',
   '端点扫描 Agent、Skill、MCP、Prompt、Hook 与模型地址，记录来源与证据，跨端点归集为统一台账。':
     'Endpoints scan Agents, Skills, MCP servers, Prompts, Hooks, and model endpoints, record sources and evidence, and aggregate them into a unified inventory across endpoints.',
-  '资产模型不随具体产品变化': 'The asset model does not vary by product',
+  '统一资产模型，跨产品一致': 'Unified asset model, consistent across products',
   '组件安全检测': 'Component security scanning',
   '检出风险': 'Detect',
   '在采用一个 Skill 之前，看清它实际会执行什么。':
@@ -401,8 +401,8 @@ export const en: Record<string, string> = {
     'Thin plugin source · Event collection · Pre-tool-call control point',
   'dsh 插件 / bridge · 工具与 Skill 事件 · 自保护门禁':
     'dsh plugin / bridge · Tool and Skill events · Self-protection guard',
-  '十款 Agent 全部支持，控制面': 'All ten agents supported, with a control plane ',
-  '不绑定具体产品': 'not tied to any one product',
+  '十款 Agent 全部支持，': 'All ten agents supported, ',
+  '一套控制面集中管理': 'managed from one control plane',
   '首批深度适配 Claude Code；Codex、Cursor、Cline、Hermes、OpenClaw、Qoder、WorkBuddy、Kilo Code 与 DeepSeek Harness 通过各自的 Hook、插件或 bridge 接入。资产、会话、策略与审计共用同一套模型。':
     'Deeply integrated with Claude Code first; Codex, Cursor, Cline, Hermes, OpenClaw, Qoder, WorkBuddy, Kilo Code, and DeepSeek Harness connect through their own hooks, plugins, or bridges. Assets, sessions, policies, and audit share one model.',
   '接入方式与能力': 'Integration and capabilities',
