@@ -15,7 +15,7 @@ export default function VideoIntro() {
             INTRO FILM · 47s
           </p>
           <h2 style={{ wordBreak: 'keep-all', textWrap: 'balance' }}>
-            {zh ? '47 秒看懂 Axivow 在拦什么' : 'See what Axivow blocks in 47 seconds'}
+            {zh ? '47 秒快速了解 Axivow' : 'Get to know Axivow in 47 seconds'}
           </h2>
         </div>
 
@@ -29,13 +29,6 @@ export default function VideoIntro() {
             aria-label={t('Axivow 产品介绍视频')}
           >
             <source src={SRC} type="video/mp4" />
-            <track
-              kind="subtitles"
-              src="/axivow-intro.zh-CN.vtt"
-              srcLang="zh-CN"
-              label="中文"
-              default
-            />
           </video>
           <div className="video-meta">
             <span>{zh ? '产品介绍 · 中文配音 + 中文字幕' : 'Product intro · Chinese narration, Chinese subtitles'}</span>
