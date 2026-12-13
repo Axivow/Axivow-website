@@ -1513,6 +1513,49 @@ button {
   color: var(--muted);
 }
 
+/* ---------- Video intro ---------- */
+.video-frame {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.intro-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #061021;
+  object-fit: cover;
+}
+
+.video-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #93a3c0;
+}
+
+.video-download {
+  flex: none;
+  padding: 7px 13px;
+  border: 1px solid rgba(141, 243, 220, 0.3);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #e8fff8;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.video-download:hover {
+  background: rgba(141, 243, 220, 0.1);
+  border-color: rgba(141, 243, 220, 0.5);
+}
+
 /* ---------- Demo ---------- */
 .demo-section {
   background: var(--white);
@@ -4687,6 +4730,16 @@ button {
     gap: 6px;
     margin-top: -6px;
     padding: 12px 14px;
+  }
+
+  .video-frame {
+    padding: 10px;
+  }
+
+  .video-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .workflow-map i {

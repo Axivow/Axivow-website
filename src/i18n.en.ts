@@ -311,6 +311,9 @@ export const en: Record<string, string> = {
   '告警先看 AI 研判、策略决定与实际结果；缺失的可观测字段保留为空。':
     'Start with the AI assessment, policy decision, and actual result. Unobservable fields stay empty.',
 
+  // Video intro
+  'Axivow 产品介绍视频': 'Axivow product introduction video',
+
   // Demo shell and intro
   '从开发环境接入，到 AI 风险实时阻断':
     'From developer onboarding to real-time AI risk blocking',

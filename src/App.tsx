@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Nav from './components/Nav';
 import Hero from './sections/Hero';
 import Demo from './sections/Demo';
+import VideoIntro from './components/VideoIntro';
 import Capabilities from './sections/Capabilities';
 import Architecture from './sections/Architecture';
 import QuickStart from './sections/QuickStart';
@@ -35,6 +36,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <div className="mid-zone">
+          <VideoIntro />
           <Demo />
           <QuickStart />
           <Capabilities />
