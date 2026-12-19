@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing Axivow: an open-source AIDR platform for AI agents — Axivow</title>
+<meta name="description" content="Introducing Axivow: an open-source AIDR platform for AI agents">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/introducing-axivow/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/introducing-axivow/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/introducing-axivow/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/introducing-axivow/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="Introducing Axivow: an open-source AIDR platform for AI agents">
+<meta property="og:description" content="Introducing Axivow: an open-source AIDR platform for AI agents">
+<meta property="og:url" content="https://axivow.io/blog/introducing-axivow/en/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Introducing Axivow: an open-source AIDR platform for AI agents">
+<meta name="twitter:description" content="Introducing Axivow: an open-source AIDR platform for AI agents">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Introducing Axivow: an open-source AIDR platform for AI agents", "description": "Introducing Axivow: an open-source AIDR platform for AI agents", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/introducing-axivow/en/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">Home</a>
+<a href="/blog/">Blog</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>Introducing Axivow: an open-source AIDR platform for AI agents</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/introducing-axivow/">中文</a></span></p>
+<p><strong>Axivow is a self-hosted, MIT-licensed AI Detection &amp; Response (AIDR) platform for AI coding agents — Claude Code, Codex, Cursor, and others — plus the skills, MCP servers, and prompts they run.</strong></p>
+<p>Repo: https://github.com/UzJu/Axivow · Website &amp; 47s demo: https://axivow.io</p>
+<hr>
+<h2>The problem</h2>
+<p>AI coding agents have quietly become one of the most privileged processes on a developer's machine. They read files, execute shell commands, call MCP tools, and load skills written by third parties. Yet most teams have remarkably little visibility into:</p>
+<ul><li><strong>What is installed</strong> — which agents, skills, MCP servers, and model endpoints exist on which machines;</li><li><strong>What is happening</strong> — which prompts, tools, and files each session touches, and whether a policy decision actually stopped anything;</li><li><strong>What leaves</strong> — whether credentials or sensitive data appear in model requests and responses.</li></ul>
+<p>Traditional EDR sees a process, not a tool call. Model-side guardrails see a prompt, not the shell command that follows. An LLM gateway sees traffic that goes through it, but not what happens locally. Each layer has a real blind spot.</p>
+<h2>What Axivow is</h2>
+<p>Axivow puts three components around the same control plane:</p>
+<ol><li><strong>Endpoint agent (Go native service, macOS / Windows / Linux)</strong></li></ol>
+<p>   Integrates through each agent product's native extension points — for Claude Code, Settings Hooks plus Mods — and makes allow/block decisions synchronously on the host via a local authenticated IPC channel. Events are buffered in a bounded local spool and delivered to the Control Plane over gRPC with ACKs.</p>
+<ol><li><strong>Control Plane (Go + PostgreSQL + React console)</strong></li><li><strong>AI BOM</strong>: endpoints, agent releases, agents, skills, MCP servers, and model endpoints.</li><li><strong>Security scanning</strong>: skill static analysis (AST via tree-sitter, shell pipeline analysis, cross-file references) and optional AI semantic review; MCP configuration and tool-inventory risk review.</li><li><strong>Runtime security</strong>: session replay, alerts, AI triage, sensitive-data events, observability, response actions.</li><li><strong>Governance</strong>: policies, RBAC, audit logs, agent rollout, kill switch.</li></ol>
+<ol><li><strong>AI Security Gateway (optional)</strong></li></ol>
+<p>   A data plane for model traffic with request/response DLP, routing, virtual keys, request records, observability, and usage accounting. It covers the traffic that passes through it — and the console says so explicitly.</p>
+<p>Untrusted skills can be evaluated in an isolated sandbox (runc container or Kata microVM), with evidence bound to the content hash.</p>
+<h2>The design decision we care most about</h2>
+<p>Security tooling has a habit of overstating itself. A dashboard that says "blocked" is useless if the endpoint never received the policy — or if the hook it relies on doesn't exist in that agent version.</p>
+<p>So Axivow separates:</p>
+<ul><li><strong>Policy delivery</strong> — the Control Plane sent it;</li><li><strong>Gateway acknowledgement</strong> — the gateway loaded the bundle;</li><li><strong>Endpoint enforcement</strong> — the endpoint actually executed the decision.</li></ul>
+<p>Only the last one is reported as a block. Fields the agent cannot observe are marked <strong>unknown</strong>, not "safe". When a scan lacks evidence, it returns an inconclusive or partial result with coverage gaps instead of a clean bill of health.</p>
+<h2>Performance (controlled tests, not a production SLA)</h2>
+<p>From the repository's performance report (isolated test machines, synthetic events):</p>
+<table><thead><tr><th>Measurement</th><th>Result</th></tr></thead><tbody>
+<tr><td>Agent idle footprint</td><td>~1.9% of one core, ~141 MB total (service + helper)</td></tr>
+<tr><td>Synchronous PreToolUse decision</td><td>p50 4.8 ms, p95 10.0 ms, max 67.4 ms</td></tr>
+<tr><td>Real-client end-to-end decision</td><td>52–87 ms across 7 event types</td></tr>
+<tr><td>24h soak</td><td>46,433,835 events produced, 0 unexplained loss</td></tr>
+<tr><td>Gateway non-streaming</td><td>22,045 req/s at 32 concurrency, p99 4.40 ms, 0 errors</td></tr>
+<tr><td>Gateway streaming</td><td>2,760 streams/s, TTFB p95 1.4 ms, 0 errors</td></tr>
+</tbody></table>
+<p>The full report — including what the tests do <em>not</em> prove — is in <code>docs/product/axivow-performance-report.md</code>.</p>
+<h2>Try it</h2>
+<p>Prerequisites: Docker Engine + Compose v2, <code>openssl</code>, <code>curl</code>.</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>Open http://localhost, log in with <code>admin / 123456</code> (you'll be forced to change it), then register an endpoint from the console.</p>
+<h2>What we know is still rough</h2>
+<ul><li>Coverage depends on each agent product's extension surface. We report per-product, per-event capability states instead of assuming parity.</li><li>MCP detection is configuration/manifest risk review, not static code analysis of the server.</li><li>The default Compose stack is HTTP/gRPC for local or trusted networks; terminate TLS in front for anything exposed.</li><li>v1.0.0 is the first public release. Docs and edge cases still need work.</li></ul>
+<p>If you're running coding agents on developer machines or in your organization, we'd love feedback on the threat model, missing integrations, and false positives. ⭐ Star the repo if you want to follow along: https://github.com/UzJu/Axivow</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

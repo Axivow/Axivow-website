@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean — Axivow</title>
+<meta name="description" content="Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/honest-aidr-technical/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/honest-aidr-technical/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/honest-aidr-technical/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/honest-aidr-technical/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean">
+<meta property="og:description" content="Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean">
+<meta property="og:url" content="https://axivow.io/blog/honest-aidr-technical/en/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean">
+<meta name="twitter:description" content="Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what \"blocked\" should mean", "description": "Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what \"blocked\" should mean", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/honest-aidr-technical/en/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">Home</a>
+<a href="/blog/">Blog</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what &quot;blocked&quot; should mean</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/honest-aidr-technical/">中文</a></span></p>
+<blockquote><p>A technical walkthrough of Axivow's threat model and architecture: why endpoint hooks and an LLM gateway fail in different ways, how synchronous decisions stay under 10 ms at p95, and why we treat "unknown" as a first-class security state.</p></blockquote>
+<p>Repo: https://github.com/UzJu/Axivow · Website: https://axivow.io</p>
+<h2>1. The threat model is not just prompt injection</h2>
+<p>When we started looking at AI coding agents (Claude Code, Codex, Cursor, Cline, and others), the security conversation was dominated by prompt injection against the model. That's real, but it's only one path. The agent's runtime creates a broader set of failure modes:</p>
+<ol><li><strong>Untrusted skills / plugins</strong> — a skill is arbitrary instructions plus scripts; it can instruct the model to run commands, read credential paths, or exfiltrate data.</li><li><strong>MCP servers</strong> — an MCP server exposes tools that can read files, call APIs, or run code. Configuration and tool manifests are often unreviewed.</li><li><strong>Tool call abuse</strong> — even a benign-looking agent can be steered into <code>curl | sh</code>, reading <code>~/.ssh</code>, or writing outside the workspace.</li><li><strong>Data egress in model traffic</strong> — secrets pasted into prompts or returned in responses, especially where the model provider is external.</li><li><strong>Supply chain and drift</strong> — the same endpoint quietly gains new skills, MCP configs, or model endpoints over time.</li></ol>
+<p>Prompt filtering alone cannot stop (1)–(3): by the time the model emits a tool call, the decision point is the agent's tool execution lifecycle, not the prompt. A model-side guardrail also cannot see what the agent already has access to. And a network gateway cannot see local file access at all.</p>
+<p>That leads to a layered architecture: <strong>endpoint hooks for local actions, a gateway for model traffic, and a sandbox for untrusted code</strong> — with explicit boundaries between what each layer can see.</p>
+<h2>2. Where can you actually intercept an agent?</h2>
+<p>Each agent product exposes a different extension surface. Some expose synchronous pre-tool hooks that can block; some expose only post-hoc events; some expose plugins with restricted runtimes. On top of that, the surface differs by product version and runtime (CLI vs IDE vs desktop).</p>
+<p>Axivow models this explicitly:</p>
+<ul><li>The <strong>endpoint agent</strong> has one adapter per product. Claude Code is the first-class integration (Settings/command Hooks plus a Mods adapter that uses Claude Code's built-in restricted runtime — no extra Node.js required). Other adapters cover Codex, Cursor, Cline, Kilo Code, OpenClaw, Qoder, WorkBuddy, Hermes, and DeepSeek Harness.</li><li>Capabilities are declared <strong>per product, per client version, per surface, per event, and per action</strong> (observe / rewrite / block). A missing capability in one product never downgrades another.</li><li>Unknown is a state. If the adapter has not verified a hook point on a given version, it reports <code>unknown</code> or <code>pending_review</code> instead of claiming enforcement.</li></ul>
+<p>When a synchronous control point is available, the hook path is:</p>
+<pre><code>agent tool call
+  └─ hook process (product-native)
+       └─ local authenticated IPC (loopback / helper)
+            ├─ local policy + DLP evaluation
+            ├─ optional synchronous model judgment (with budget/timeout)
+            └─ allow | block | rewrite  ──► returned before the tool executes</code></pre>
+<p>The hook does <strong>not</strong> wait for the backend over the network. Policies are signed and delivered in advance; the endpoint executes only verified, applicable policy versions and reports back the policy version, acknowledgement, and actual result.</p>
+<h3>Latency budget</h3>
+<p>A blocking hook is only useful if it is fast enough that users don't disable it. From our controlled performance tests (isolated machine, synthetic events):</p>
+<ul><li><strong>300 PreToolUse events</strong>: p50 <strong>4.8 ms</strong>, p95 <strong>10.0 ms</strong>, max 67.4 ms.</li><li><strong>Real client end-to-end</strong> (agent → hook → helper → decision): <strong>52–87 ms</strong> across 7 event types.</li><li><strong>Idle footprint</strong>: background service ~1.85% of one core / 115.4 MB; per-user helper ~25.5 MB.</li></ul>
+<p>A synchronous model call has a much larger budget and is bounded by explicit timeout and confidence thresholds. When it is unavailable, the result depends on configured failure mode — and in observe/shadow mode, the decision is still recorded but never changes the real action.</p>
+<h2>3. "Blocked" needs three separate facts</h2>
+<p>Most security dashboards collapse delivery and enforcement into one green checkmark. That's dangerous in agent security, because the hook surface is product-dependent and can fail open.</p>
+<p>Axivow records separately:</p>
+<table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Policy delivered</td><td>Control Plane sent the signed policy to the endpoint</td></tr>
+<tr><td>Gateway acknowledged</td><td>Gateway loaded the published bundle version</td></tr>
+<tr><td>Endpoint enforced</td><td>The endpoint actually executed the decision on the host</td></tr>
+</tbody></table>
+<p>Only the third is described as a block. When the agent lacks the hook, the hook times out, or a field is not observable, it is shown as a <strong>coverage gap</strong> — not as "passed".</p>
+<p>The same rule holds for scanning. Skill evaluation runs static analysis (tree-sitter AST for Python/JS/TS, shell pipeline parsing, cross-file reference correlation, secret masking) and optionally AI semantic review. The report distinguishes <code>completed</code>, <code>partial</code>, and <code>inconclusive</code>; a missing AI model, an unexercised sandbox, or an unsupported archive is a coverage gap. <strong>Zero findings is not the same as safe.</strong></p>
+<h2>4. Data plane: full DLP only where you can see the traffic</h2>
+<p>The optional <strong>AI Security Gateway</strong> sits in front of model APIs. It sees complete request and response bodies for traffic routed through it — including streaming responses — and applies DLP rules published from the Control Plane. Policies and rule sets are distributed as signed bundles; the gateway pulls and verifies them, and rejects unverifiable bundles instead of silently continuing.</p>
+<p>The division of responsibility is stated plainly in the console: endpoints cover local events and tool calls; the gateway covers model traffic that actually passes through it. Neither claims the other's visibility.</p>
+<p>In controlled tests, the gateway handled 22,045 non-streaming requests/second at 32 concurrency (p99 4.40 ms) and 2,760 streams/second (TTFB p95 1.4 ms) with zero errors. These are component-level numbers on synthetic traffic — not a production capacity promise.</p>
+<h2>5. Untrusted code belongs in a sandbox</h2>
+<p>Static analysis will miss things, and AI review can be wrong. For skills that need execution evidence, Axivow evaluates them in an isolated sandbox: either a local Docker container (runc) or a Kata microVM on a dedicated node. Outbound network is denied by default and only allowed through an egress gateway with an explicit allowlist; private networks, link-local, and cloud metadata endpoints are blocked. Evidence is bound to the content hash.</p>
+<p>Again, if the sandbox is unavailable or timed out, the result is a coverage gap — not a pass.</p>
+<h2>6. Architecture notes</h2>
+<ul><li><strong>One Go module, two independently deployed programs</strong>: the endpoint agent and the Backend communicate only through versioned Protobuf/gRPC contracts in <code>api/proto/</code>. Browser clients use the OpenAPI-defined REST API. Neither imports the other's internals.</li><li><strong>Agent events are generic</strong>: product type, adapter version, surface, native event name/schema, and raw extension fields are preserved. Claude Code-specific fields are never required by the shared domain model.</li><li><strong>Configuration is strict YAML</strong>: no environment variable overrides, no dotenv, no <code>environment:</code> injection. Secrets live in permission-controlled files referenced from YAML.</li><li><strong>Async work is PostgreSQL-backed</strong>: worker queues use leases (<code>FOR UPDATE SKIP LOCKED</code>), keeping deployment small (web, api, worker, postgres in one Compose file).</li></ul>
+<h2>7. What we want feedback on</h2>
+<p>We're publishing this because we think the "honest coverage" model is the right direction — and because it's still early. The areas we're most interested in:</p>
+<ul><li>Bypass paths you see in specific agent versions or surfaces;</li><li>False positives in skill scanning and runtime policy;</li><li>Which product hooks or MCP checks matter most in your environment;</li><li>Better ways to represent coverage and uncertainty in the console.</li></ul>
+<p>If you want to dig in or try it:</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow &amp;&amp; cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>Repo: https://github.com/UzJu/Axivow · Docs: https://github.com/UzJu/Axivow/tree/main/docs</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

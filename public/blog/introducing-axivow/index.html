@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing Axivow：开源自托管的 AI Agent 安全平台 — Axivow</title>
+<meta name="description" content="开源 Axivow：给 AI Agent 加一层可验证的安全边界">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/introducing-axivow/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/introducing-axivow/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/introducing-axivow/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/introducing-axivow/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="Introducing Axivow：开源自托管的 AI Agent 安全平台">
+<meta property="og:description" content="开源 Axivow：给 AI Agent 加一层可验证的安全边界">
+<meta property="og:url" content="https://axivow.io/blog/introducing-axivow/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Introducing Axivow：开源自托管的 AI Agent 安全平台">
+<meta name="twitter:description" content="开源 Axivow：给 AI Agent 加一层可验证的安全边界">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Introducing Axivow：开源自托管的 AI Agent 安全平台", "description": "开源 Axivow：给 AI Agent 加一层可验证的安全边界", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/introducing-axivow/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">首页</a>
+<a href="/blog/">博客</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>Introducing Axivow：开源自托管的 AI Agent 安全平台</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/introducing-axivow/en/">English</a></span></p>
+<p><strong>Axivow 是一个开源自托管（MIT）的 AIDR（AI Detection &amp; Response，AI 检测与响应）平台，面向 Claude Code、Codex、Cursor 等 AI Agent，以及它们使用的 Skill、MCP 和 Prompt。</strong></p>
+<p>仓库：https://github.com/UzJu/Axivow · 官网与 47 秒演示：https://axivow.io</p>
+<hr>
+<h2>为什么做这个</h2>
+<p>AI 编码 Agent 已经成了开发者电脑上权限最高的进程之一：读文件、执行命令、调用 MCP 工具、加载第三方 Skill。但大多数团队对下面三件事几乎没有可见性：</p>
+<ul><li><strong>装了什么</strong>：哪台机器上有哪些 Agent、Skill、MCP Server 和模型端点；</li><li><strong>在干什么</strong>：每个会话的 Prompt、工具调用、文件访问，以及策略到底有没有执行；</li><li><strong>发出去了什么</strong>：模型请求/响应里有没有凭据或敏感数据。</li></ul>
+<p>传统 EDR 看到的是进程，看不到工具调用；模型侧护栏看到的是 Prompt，拦不住随后执行的 shell；LLM Gateway 只看经过它的流量，看不到本机发生了什么。每一层都有真实的盲区。</p>
+<h2>Axivow 是什么</h2>
+<p>Axivow 围绕同一个 Control Plane 提供三部分：</p>
+<ol><li><strong>端点 Agent（Go 原生服务，macOS / Windows / Linux）</strong></li></ol>
+<p>   通过各产品原生扩展点接入（Claude Code 使用 Settings Hooks + Mods），在本机通过认证的 IPC 同步做放行/阻断决策；事件先进入有界本地缓冲，再通过 gRPC + ACK 上报 Control Plane。</p>
+<ol><li><strong>Control Plane（Go + PostgreSQL + React 控制台）</strong></li><li><strong>AI BOM</strong>：终端、Agent 发布、AI Agent、Skill、MCP、AI 模型六类资产；</li><li><strong>安全检测</strong>：Skill 静态分析（tree-sitter AST、Shell 管线、跨文件引用）与可选 AI 语义复核；MCP 配置与工具清单风险核对；</li><li><strong>运行时安全</strong>：会话回放、告警、AI 研判、敏感数据事件、可观测性、响应动作；</li><li><strong>治理</strong>：策略、RBAC、审计日志、Agent 灰度升级、Kill Switch。</li></ol>
+<ol><li><strong>AI Security Gateway（可选）</strong></li></ol>
+<p>   面向模型流量的数据面：请求/响应 DLP、路由、虚拟 Key、请求记录、可观测与用量；只覆盖经过网关的流量，控制台会明确展示这一点。</p>
+<p>不可信 Skill 可以放到独立沙箱（runc 容器或 Kata 微虚拟机）中评估，证据与内容哈希绑定。</p>
+<h2>我们最在意的设计决策</h2>
+<p>安全工具很容易夸大自己。如果端点根本没收到策略，或者它依赖的 Hook 在那个 Agent 版本里不存在，仪表盘上写「已阻断」只会误导人。</p>
+<p>所以 Axivow 把三件事分开记录：</p>
+<ul><li><strong>策略下发</strong>：Control Plane 发出去了；</li><li><strong>网关确认</strong>：网关加载了 Bundle；</li><li><strong>端点实际执行</strong>：端点真正执行了决策。</li></ul>
+<p>只有最后一项才叫「阻断」。Agent 看不到的字段标记为 <strong>unknown</strong>，而不是「安全」。扫描缺少证据时，结果是 inconclusive / partial 并带覆盖缺口，而不是一份「安全通过」的报告。</p>
+<h2>性能数据（受控测试，不构成生产 SLA）</h2>
+<p>来自仓库性能报告（隔离测试机、合成事件）：</p>
+<table><thead><tr><th>测试项</th><th>结果</th></tr></thead><tbody>
+<tr><td>Agent 空闲资源</td><td>约 1.9% 单核、约 141 MB（后台服务 + helper）</td></tr>
+<tr><td>PreToolUse 同步决策</td><td>p50 4.8 ms、p95 10.0 ms、最大 67.4 ms</td></tr>
+<tr><td>真实客户端端到端决策</td><td>52–87 ms（7 类事件）</td></tr>
+<tr><td>24 小时耐久测试</td><td>4,643 万条事件，未解释丢失 0</td></tr>
+<tr><td>网关非流式</td><td>32 并发 22,045 req/s，p99 4.40 ms，零错误</td></tr>
+<tr><td>网关流式</td><td>2,760 流/秒，首字节 p95 1.4 ms，零错误</td></tr>
+</tbody></table>
+<p>完整报告（包括测试<strong>不能</strong>证明什么）见 <code>docs/product/axivow-performance-report.md</code>。</p>
+<h2>快速开始</h2>
+<p>前置：Docker Engine + Compose v2、<code>openssl</code>、<code>curl</code>。</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>访问 http://localhost，首次登录 <code>admin / 123456</code>（强制改密），然后在控制台注册并安装端点 Agent。</p>
+<h2>已知不足</h2>
+<ul><li>覆盖能力取决于每个 Agent 产品暴露的扩展点；我们按产品、版本、运行表面和事件逐项报告能力状态，不假设各家一致。</li><li>MCP 检测是配置/清单风险核对，不是对 MCP Server 代码的静态检测。</li><li>默认 Compose 使用 HTTP/gRPC，仅适合本机或受控内网；对外暴露必须在前面终止 TLS。</li><li>v1.0.0 是首个公开版本，文档和边界情况仍需打磨。</li></ul>
+<p>如果你正在个人电脑或组织里使用编码 Agent，欢迎反馈威胁模型、缺失的集成和误报场景。觉得有帮助的话，给仓库点个 Star 关注后续：https://github.com/UzJu/Axivow</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」 — Axivow</title>
+<meta name="description" content="给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/honest-aidr-technical/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/honest-aidr-technical/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/honest-aidr-technical/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/honest-aidr-technical/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」">
+<meta property="og:description" content="给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」">
+<meta property="og:url" content="https://axivow.io/blog/honest-aidr-technical/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」">
+<meta name="twitter:description" content="给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」", "description": "给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/honest-aidr-technical/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">首页</a>
+<a href="/blog/">博客</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/honest-aidr-technical/en/">English</a></span></p>
+<blockquote><p>本文介绍 Axivow 的威胁模型与架构：为什么端点 Hook 和 LLM 网关的盲区不同、同步决策如何把 p95 控制在 10 ms 内，以及为什么我们把「未知」当作一等安全状态。</p></blockquote>
+<p>仓库：https://github.com/UzJu/Axivow · 官网：https://axivow.io</p>
+<h2>1. 威胁模型不只是 Prompt Injection</h2>
+<p>AI 编码 Agent（Claude Code、Codex、Cursor、Cline 等）的安全讨论常集中在模型层的 Prompt Injection。那是真实风险，但只是路径之一。Agent 的运行时带来了更广的失效面：</p>
+<ol><li><strong>不可信 Skill / 插件</strong>：Skill 本质上是任意指令 + 脚本，可以指导模型执行命令、读取凭据路径或外传数据。</li><li><strong>MCP Server</strong>：MCP 暴露的工具能读文件、调 API、执行代码，但配置与工具清单往往没人审。</li><li><strong>工具调用滥用</strong>：即使看起来正常的 Agent，也可能被引导执行 <code>curl | sh</code>、读取 <code>~/.ssh</code> 或在工作区外写文件。</li><li><strong>模型流量数据外泄</strong>：Prompt 里粘贴的密钥、响应里返回的敏感信息；当模型供应商在外部时风险更高。</li><li><strong>供应链与漂移</strong>：同一台终端会悄悄新增 Skill、MCP 配置或模型端点。</li></ol>
+<p>只做 Prompt 过滤拦不住 (1)–(3)：等到模型生成工具调用时，真正的决策点是 Agent 的工具执行生命周期，而不是 Prompt。模型侧护栏也看不到 Agent 本机已经拥有什么权限；网络网关则完全看不到本地文件访问。</p>
+<p>因此需要分层架构：<strong>端点 Hook 管本机动作，Gateway 管模型流量，Sandbox 管不可信代码</strong>——并明确每一层的可见边界。</p>
+<h2>2. 你究竟能在哪里拦截 Agent？</h2>
+<p>每个 Agent 产品暴露的扩展点不同：有的提供可阻断的同步 PreToolUse Hook，有的只有事后事件，有的只有受限运行时的插件；同一产品在不同版本和运行表面（CLI / IDE / Desktop）上能力也不同。</p>
+<p>Axivow 显式建模这些差异：</p>
+<ul><li><strong>端点 Agent</strong> 每个产品一个 adapter。Claude Code 是首批一等集成（Settings/command Hooks + Mods adapter，使用 Claude Code 内置受限运行时，不要求端点另装 Node.js）；其余 adapter 覆盖 Codex、Cursor、Cline、Kilo Code、OpenClaw、Qoder、WorkBuddy、Hermes 与 DeepSeek Harness。</li><li>能力按<strong>产品 × 客户端版本 × 运行表面 × 事件 × 动作</strong>（observe / rewrite / block）逐项声明。一个产品缺某项能力，不会降级其他产品。</li><li><strong>未知是一种状态</strong>：adapter 没有在某个版本上验证过的 Hook 点，就报 <code>unknown</code> 或 <code>pending_review</code>，不声称能阻断。</li></ul>
+<p>同步控制点的路径如下：</p>
+<pre><code>Agent 工具调用
+  └─ Hook 进程（产品原生机制）
+       └─ 本机认证 IPC（回环 / helper）
+            ├─ 本地策略 + DLP 评估
+            ├─ 可选同步模型研判（有预算与超时）
+            └─ allow | block | rewrite  ──► 在工具执行前返回</code></pre>
+<p>Hook <strong>不会</strong>为每次决策等后端网络。策略提前签名下发，端点只执行已验证、适用于当前版本/OS/事件的策略，并回报策略版本、确认和实际执行结果。</p>
+<h3>延迟预算</h3>
+<p>阻断型 Hook 只有在足够快、用户不会关掉它时才有意义。来自受控性能测试（隔离机器、合成事件）：</p>
+<ul><li><strong>300 次 PreToolUse 事件</strong>：p50 <strong>4.8 ms</strong>、p95 <strong>10.0 ms</strong>、最大 67.4 ms；</li><li><strong>真实客户端端到端</strong>（Agent → Hook → helper → 决策）：7 类事件 <strong>52–87 ms</strong>；</li><li><strong>空闲资源</strong>：后台服务约 1.85% 单核 / 115.4 MB；每用户 helper 约 25.5 MB。</li></ul>
+<p>同步模型调用有独立的时间预算，受显式超时与置信度阈值约束；模型不可用时走配置的失败模式。在 observe / shadow 模式下，结论照常记录，但不会改变真实动作。</p>
+<h2>3. 「阻断」需要三个独立事实</h2>
+<p>很多安全面板把「策略已下发」和「已生效」合并成一个绿色对勾。在 Agent 安全里这很危险，因为 Hook 能力取决于产品，而且可能 fail-open。</p>
+<p>Axivow 分开记录：</p>
+<table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody>
+<tr><td>策略已下发</td><td>Control Plane 把签名策略发给端点</td></tr>
+<tr><td>网关已确认</td><td>Gateway 加载了已发布的 Bundle 版本</td></tr>
+<tr><td>端点已执行</td><td>端点在本机真正执行了决策</td></tr>
+</tbody></table>
+<p>只有第三项才叫「阻断」。当 Agent 没有该 Hook、Hook 超时或字段不可观测时，展示为<strong>覆盖缺口</strong>，而不是「通过」。</p>
+<p>扫描同理：Skill 评估包含静态分析（tree-sitter AST 覆盖 Python/JS/TS、Shell 管线解析、跨文件引用关联、密钥证据掩码）与可选 AI 语义复核。结果区分 <code>completed</code>、<code>partial</code>、<code>inconclusive</code>；模型不可用、沙箱未激活、归档格式不支持都算覆盖缺口。<strong>零发现不等于安全。</strong></p>
+<h2>4. 数据面：只在看得见流量的地方做完整 DLP</h2>
+<p>可选的 <strong>AI Security Gateway</strong> 位于模型 API 前面，对经过它的请求/响应正文（包括流式响应）执行 DLP。策略与规则集以签名 Bundle 分发，网关拉取并校验；无法验证的 Bundle 会被拒绝，而不是静默继续。</p>
+<p>控制台会明确说明职责边界：端点覆盖本机事件与工具调用；网关覆盖实际经过它的模型流量。双方都不声称拥有对方的可见性。</p>
+<p>受控测试中，网关在 32 并发下非流式 22,045 req/s（p99 4.40 ms），流式 2,760 流/秒（首字节 p95 1.4 ms），零错误。这些是合成流量下的组件级数据，不构成生产容量承诺。</p>
+<h2>5. 不可信代码放进沙箱</h2>
+<p>静态分析会漏，AI 复核也可能错。需要执行证据的 Skill 交给隔离沙箱：本机 Docker 容器（runc）或专用节点上的 Kata 微虚拟机。出站网络默认拒绝，只允许经 Egress Gateway 按白名单放行；私网、链路本地和云元数据地址被阻止。证据与内容哈希绑定。</p>
+<p>沙箱不可用或超时，同样是覆盖缺口，而不是通过。</p>
+<h2>6. 架构取舍</h2>
+<ul><li><strong>单一 Go module，两个独立部署程序</strong>：端点 Agent 与 Backend 只通过 <code>api/proto/</code> 中版本化的 Protobuf/gRPC 契约协作；浏览器走 OpenAPI 定义的 REST API；双方不互相导入内部包。</li><li><strong>事件模型是通用的</strong>：保留产品类型、adapter 版本、运行表面、原生事件名/schema 与原始扩展字段；Claude Code 专属字段不会是共享领域模型的必填项。</li><li><strong>配置是严格校验的 YAML</strong>：禁止环境变量覆盖、dotenv 与 <code>environment:</code> 注入；密钥只通过 YAML 引用的权限受控文件提供。</li><li><strong>异步任务基于 PostgreSQL</strong>：Worker 队列使用租约（<code>FOR UPDATE SKIP LOCKED</code>），部署保持简单（一个 Compose 里 web、api、worker、postgres）。</li></ul>
+<h2>7. 希望听到的反馈</h2>
+<p>我们公开这些设计，是因为相信「诚实呈现覆盖率」是正确方向，也因为项目还早。最想听到：</p>
+<ul><li>你在具体 Agent 版本/运行表面上看到的绕过路径；</li><li>Skill 扫描和运行时策略的误报案例；</li><li>你的环境里最需要哪个产品 Hook 或 MCP 检查；</li><li>控制台应该如何更好地表达覆盖率和不确定性。</li></ul>
+<p>想试试或看代码：</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow &amp;&amp; cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>仓库：https://github.com/UzJu/Axivow · 文档：https://github.com/UzJu/Axivow/tree/main/docs</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

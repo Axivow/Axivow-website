@@ -107,7 +107,7 @@ Cloudflare Workers（静态资源）配置，`wrangler.jsonc` 将 `dist/` 作为
 - 外链与站点信息集中在 `src/data/site.ts`，不要在组件中散落硬编码链接。
 - 官网不硬编码 Agent 版本号，版本与制品以 GitHub 仓库实际发布为准。
 
-产品仓库 `main` 分支目前仍落后于文档分支，`src/data/site.ts` 中的文档链接暂时指向 `phase-1-detailed-plans`；`main` 合并最新代码后改回 `main`。
+文档链接指向产品仓库 `main` 分支；技术博客为 `public/blog/` 下的静态页面（`/blog/`）。
 
 ## 动效与组件
 
@@ -139,6 +139,6 @@ React Bits 组件源码位于 `src/components/reactbits/`，样式已按本站�
 
 - 官网：[https://axivow.io](https://axivow.io)
 - 主产品源码：[https://github.com/UzJu/Axivow](https://github.com/UzJu/Axivow)
-- 产品功能说明：[axivow-product-guide.md](https://github.com/UzJu/Axivow/blob/phase-1-detailed-plans/docs/product/axivow-product-guide.md)
-- 部署架构：[deployment.md](https://github.com/UzJu/Axivow/blob/phase-1-detailed-plans/docs/architecture/deployment.md)
+- 产品功能说明：[axivow-product-guide.md](https://github.com/UzJu/Axivow/blob/main/docs/product/axivow-product-guide.md)
+- 部署架构：[deployment.md](https://github.com/UzJu/Axivow/blob/main/docs/architecture/deployment.md)
 - 问题反馈：[https://github.com/UzJu/Axivow/issues](https://github.com/UzJu/Axivow/issues)

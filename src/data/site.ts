@@ -1,5 +1,4 @@
-// 产品仓库 main 分支目前仍落后于文档分支；main 合并最新代码后切回 main。
-const docsRef = 'phase-1-detailed-plans';
+const docsRef = 'main';
 
 export const site = {
   name: 'Axivow',
@@ -14,6 +13,7 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { label: '博客', href: '/blog/' },
   { label: '产品演示', href: '#demo' },
   { label: '快速开始', href: '#start' },
   { label: '能力与适配', href: '#capabilities' },
