@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 分钟用 Axivow 保护 Claude Code 与 MCP — Axivow</title>
+<meta name="description" content="10 分钟用 Axivow 保护 Claude Code 与 MCP">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/secure-claude-code-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/secure-claude-code-guide/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/secure-claude-code-guide/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/secure-claude-code-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="10 分钟用 Axivow 保护 Claude Code 与 MCP">
+<meta property="og:description" content="10 分钟用 Axivow 保护 Claude Code 与 MCP">
+<meta property="og:url" content="https://axivow.io/blog/secure-claude-code-guide/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="10 分钟用 Axivow 保护 Claude Code 与 MCP">
+<meta name="twitter:description" content="10 分钟用 Axivow 保护 Claude Code 与 MCP">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="Axivow Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "10 分钟用 Axivow 保护 Claude Code 与 MCP", "description": "10 分钟用 Axivow 保护 Claude Code 与 MCP", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/secure-claude-code-guide/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">首页</a>
+<a href="/blog/">博客</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>10 分钟用 Axivow 保护 Claude Code 与 MCP</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/secure-claude-code-guide/en/">English</a></span></p>
+<p>这是一篇可以直接照做的实战教程：启动自托管控制面、接入端点、让 Axivow 安装 Claude Code 集成，先观察会话、Skill 与 MCP，再按需开启阻断。</p>
+<p>仓库：https://github.com/UzJu/Axivow · 文档：https://github.com/UzJu/Axivow/tree/main/docs</p>
+<h2>1. 启动控制面</h2>
+<p>前置：Docker Engine + Compose v2、<code>openssl</code>、<code>curl</code>。</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>脚本会生成缺失的 secret，启动 <code>web</code>、<code>api</code>、<code>worker</code>、<code>postgres</code>，并等待 API 健康检查通过。访问 <strong>http://localhost</strong>，使用 <code>admin / 123456</code> 首次登录（会强制修改密码）。</p>
+<blockquote><p>默认 Compose 使用 HTTP/gRPC，仅适合本机或受控内网。对外暴露前要在 80 与 9443 端口前终止 TLS。</p></blockquote>
+<h2>2. 接入一个端点</h2>
+<p>打开控制台 <strong>AI BOM → 终端 → 注册并安装 Agent</strong>，选择组织或部门读取安装密钥，复制生成的安装命令：</p>
+<pre><code class="lang-bash">curl -fsSL http://localhost/api/v1/install/agent.sh | sudo sh -s -- --install-key &lt;安装密钥&gt;</code></pre>
+<p>端点 Agent 是 Go 原生服务（macOS LaunchDaemon、Windows 服务、Linux systemd），不运行在控制面容器里。它会发现本机的 AI Agent、Skill、MCP 配置与模型端点，并通过 gRPC 上报资产与运行时事件。</p>
+<p>对 Claude Code，安装器会增量管理自己的 Settings Hooks 与 Mods 插件条目，不覆盖你已有的 Hook 与配置。其他 adapter 包括 Codex（<code>hooks.json</code>）、Cursor、Cline、Kilo Code、OpenClaw、Qoder、WorkBuddy、Hermes 与 DeepSeek Harness。</p>
+<h2>3. 先观察，再阻断</h2>
+<p>打开 <strong>运行时</strong>：</p>
+<ul><li><strong>会话</strong>：回放 Claude Code 会话——Prompt、工具调用、策略决定与实际结果并排展示。</li><li><strong>告警</strong>：AI 研判、策略决策、执行结果、事件链与处置记录。</li><li><strong>敏感数据事件</strong>：内置 33 类敏感数据规则（云凭据、令牌、连接串等）的命中，带证据与脱敏片段。</li></ul>
+<p>建议先用观察模式（或影子模式）了解 Agent 的真实行为并调整策略。只有端点在本机实际执行了策略才叫「阻断」；策略下发、网关确认与端点执行是分开记录的状态。Agent 看不到的字段会标记为 <strong>unknown</strong>，而不是「安全」。</p>
+<p>对 Claude Code 的 <code>PreToolUse</code> 等同步控制点，决策通过本机认证 IPC 在端点完成，不等待网络。受控测试中 PreToolUse 决策 p50 4.8 ms、p95 10.0 ms。</p>
+<h2>4. 检查 Skill 与 MCP</h2>
+<p>进入 <strong>安全检测</strong>：</p>
+<ul><li><strong>Skill 检测</strong>：上传 Skill 归档（或从端点采集）执行静态分析与可选 AI 语义复核。静态分析覆盖危险命令、凭据访问、敏感路径、Prompt Injection 模式、Shell 管线与跨文件引用；发现带文件/行号证据，结果区分 completed、partial 与 inconclusive。</li><li><strong>MCP 检测</strong>：核对各端点配置的 MCP Server、暴露的工具与配置风险。</li></ul>
+<p>重要限制：MCP 检测是配置与工具清单的风险核对，<strong>不是</strong>对 MCP Server 代码的静态检测；未命中规则不代表安全。</p>
+<p>如果需要对不可信 Skill 的执行证据，可用沙箱运行时（runc 容器或 Kata 微虚拟机，默认拒绝出站）：</p>
+<pre><code class="lang-bash">bash scripts/deploy-local.sh --with-sandbox</code></pre>
+<h2>5. 可选：AI Security Gateway DLP</h2>
+<p>要检查模型流量，可启用可选网关：</p>
+<pre><code class="lang-bash">bash scripts/deploy-local.sh --with-gateway</code></pre>
+<p>在 <strong>AI Gateway</strong> 中创建应用与虚拟 Key、配置路由与上游并发布策略。经过网关的请求会得到请求/响应 DLP、请求记录、可观测与用量统计。控制台会明确说明网关只覆盖实际经过它的流量，端点可见范围与网关可见范围相互独立。</p>
+<h2>6. 预期效果与边界</h2>
+<ul><li>开源自托管、MIT 许可；配置全部为严格校验的 YAML 并引用 Secret 文件，不支持环境变量覆盖。</li><li>包含审计日志、RBAC、备份/升级脚本与 Agent 灰度升级计划。</li><li>覆盖能力取决于各 Agent 产品暴露的 Hook；能力按产品、版本、运行表面、事件与动作逐项声明。</li></ul>
+<p>发现问题或有建议，欢迎提交 Issue：https://github.com/UzJu/Axivow/issues</p>
+<p>⭐ 觉得有用可以给仓库点个 Star：https://github.com/UzJu/Axivow</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

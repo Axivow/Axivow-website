@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing Claude Code and MCP in 10 minutes with Axivow — Axivow</title>
+<meta name="description" content="Securing Claude Code and MCP in 10 minutes with Axivow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://axivow.io/blog/secure-claude-code-guide/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://axivow.io/blog/secure-claude-code-guide/">
+<link rel="alternate" hreflang="en" href="https://axivow.io/blog/secure-claude-code-guide/en/">
+<link rel="alternate" hreflang="x-default" href="https://axivow.io/blog/secure-claude-code-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axivow">
+<meta property="og:title" content="Securing Claude Code and MCP in 10 minutes with Axivow">
+<meta property="og:description" content="Securing Claude Code and MCP in 10 minutes with Axivow">
+<meta property="og:url" content="https://axivow.io/blog/secure-claude-code-guide/en/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Securing Claude Code and MCP in 10 minutes with Axivow">
+<meta name="twitter:description" content="Securing Claude Code and MCP in 10 minutes with Axivow">
+<meta name="twitter:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="Axivow Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Securing Claude Code and MCP in 10 minutes with Axivow", "description": "Securing Claude Code and MCP in 10 minutes with Axivow", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Axivow"}, "publisher": {"@type": "Organization", "name": "Axivow"}, "mainEntityOfPage": "https://axivow.io/blog/secure-claude-code-guide/en/"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">Home</a>
+<a href="/blog/">Blog</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">AXIVOW BLOG</p>
+<h1>Securing Claude Code and MCP in 10 minutes with Axivow</h1>
+<p class="meta"><span>2026-12-19</span><span>Axivow</span><span class="langlinks"><a href="/blog/secure-claude-code-guide/">中文</a></span></p>
+<p>This is a practical, copy-paste walkthrough: start the self-hosted Control Plane, enroll an endpoint, let Axivow install its Claude Code integration, and review sessions, skills, and MCP servers before enabling blocking.</p>
+<p>Repo: https://github.com/UzJu/Axivow · Docs: https://github.com/UzJu/Axivow/tree/main/docs</p>
+<h2>1. Start the Control Plane</h2>
+<p>Requirements: Docker Engine + Compose v2, <code>openssl</code>, <code>curl</code>.</p>
+<pre><code class="lang-bash">git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh</code></pre>
+<p>The script generates missing secrets, starts <code>web</code>, <code>api</code>, <code>worker</code>, and <code>postgres</code>, and waits for the API health check. Open <strong>http://localhost</strong> and log in with <code>admin / 123456</code> — you are forced to change the password on first login.</p>
+<blockquote><p>The default Compose stack serves HTTP/gRPC for local or trusted networks. Terminate TLS in front of port 80 and 9443 before exposing it.</p></blockquote>
+<h2>2. Enroll an endpoint</h2>
+<p>In the console, go to <strong>AI BOM → 终端 (Endpoints) → 注册并安装 Agent</strong>. Choose the organization or department to read its install key and copy the generated install command:</p>
+<pre><code class="lang-bash">curl -fsSL http://localhost/api/v1/install/agent.sh | sudo sh -s -- --install-key &lt;install-key&gt;</code></pre>
+<p>The endpoint agent is a native Go service (macOS LaunchDaemon, Windows service, Linux systemd) and is not part of the control-plane containers. It discovers AI agent installs, skills, MCP configurations, and model endpoints, and reports inventory and runtime events over gRPC.</p>
+<p>For Claude Code, the installer manages its own Settings Hooks and Mods plugin entries incrementally and leaves your other hooks and settings untouched. Other adapters include Codex (<code>hooks.json</code>), Cursor, Cline, Kilo Code, OpenClaw, Qoder, WorkBuddy, Hermes, and DeepSeek Harness.</p>
+<h2>3. Observe first, block later</h2>
+<p>Open <strong>运行时 (Runtime)</strong>:</p>
+<ul><li><strong>会话 (Sessions)</strong>: replay a Claude Code session — prompts, tool calls, policy decisions, and the actual outcome are shown side by side.</li><li><strong>告警 (Alerts)</strong>: AI triage, policy decision, enforcement result, event chain, and handling records.</li><li><strong>敏感数据事件 (Sensitive-data events)</strong>: hits from the 33 built-in sensitive-data rule classes (cloud keys, tokens, connection strings, etc.), with evidence and redacted excerpts.</li></ul>
+<p>Start in observe (or shadow) mode to learn what your agents actually do and tune policy. A block is reported only when the endpoint actually enforced the decision locally; policy delivery, gateway acknowledgement, and endpoint execution are separate states. Fields the agent cannot observe are shown as <strong>unknown</strong>, not "safe".</p>
+<p>For synchronous control points such as Claude Code's <code>PreToolUse</code> hook, the decision happens on the endpoint through a local authenticated IPC channel — the hook does not wait on the network. In controlled tests, a PreToolUse decision took p50 4.8 ms / p95 10.0 ms.</p>
+<h2>4. Review skills and MCP servers</h2>
+<p>Go to <strong>安全检测 (Detection)</strong>:</p>
+<ul><li><strong>Skill 检测</strong>: upload a skill archive (or collect one from an endpoint) to run static analysis plus optional AI semantic review. Static analysis covers dangerous commands, credential access, sensitive paths, prompt-injection patterns, shell pipelines, and cross-file references. Findings carry file/line evidence; the report distinguishes completed, partial, and inconclusive results.</li><li><strong>MCP 检测</strong>: review configured MCP servers, exposed tools, and configuration risk across endpoints.</li></ul>
+<p>Important limitation: MCP detection is configuration and tool-manifest risk review, <strong>not</strong> static code analysis of the MCP server. Unmatched rules do not mean a server is safe.</p>
+<p>If you need execution evidence for untrusted skills, the sandbox runtime (runc container or Kata microVM with default-deny egress) can be started with:</p>
+<pre><code class="lang-bash">bash scripts/deploy-local.sh --with-sandbox</code></pre>
+<h2>5. Optional: AI Security Gateway DLP</h2>
+<p>To inspect model traffic, enable the optional gateway:</p>
+<pre><code class="lang-bash">bash scripts/deploy-local.sh --with-gateway</code></pre>
+<p>In <strong>AI Gateway</strong>, create an application and virtual key, configure a route and upstream, and publish the policy. Requests routed through the gateway get request/response DLP, request records, observability, and usage accounting. The console states clearly that the gateway only covers traffic that actually passes through it; endpoint visibility and gateway visibility are separate.</p>
+<h2>6. What to expect</h2>
+<ul><li>Self-hosted and MIT licensed; all configuration is strictly validated YAML with secret references, no environment-variable overrides.</li><li>Audit logs, RBAC, backup/upgrade scripts, and agent rollout plans are included.</li><li>Coverage depends on what hooks each agent product exposes; capabilities are declared per product, version, surface, event, and action.</li></ul>
+<p>If you find a gap or have feedback, open an issue: https://github.com/UzJu/Axivow/issues</p>
+<p>⭐ Star the repo to follow releases: https://github.com/UzJu/Axivow</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

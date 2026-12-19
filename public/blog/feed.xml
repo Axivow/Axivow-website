@@ -35,5 +35,19 @@
 <pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
 <description>Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what “blocked” should mean</description>
 </item>
+<item>
+<title>10 分钟用 Axivow 保护 Claude Code 与 MCP</title>
+<link>https://axivow.io/blog/secure-claude-code-guide/</link>
+<guid isPermaLink="true">https://axivow.io/blog/secure-claude-code-guide/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>10 分钟用 Axivow 保护 Claude Code 与 MCP</description>
+</item>
+<item>
+<title>Securing Claude Code and MCP in 10 minutes with Axivow</title>
+<link>https://axivow.io/blog/secure-claude-code-guide/en/</link>
+<guid isPermaLink="true">https://axivow.io/blog/secure-claude-code-guide/en/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>Securing Claude Code and MCP in 10 minutes with Axivow</description>
+</item>
 </channel>
 </rss>
