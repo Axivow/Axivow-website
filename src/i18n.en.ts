@@ -50,7 +50,7 @@ export const en: Record<string, string> = {
   '先在自己的环境里跑起来': 'Run it in your own environment',
   '单机 Docker Compose，三步接入第一个端点；源码与部署文档都在 GitHub。':
     'Single-host Docker Compose, three steps to your first endpoint. Source and deployment docs are on GitHub.',
-  '在 GitHub 点个 Star': 'Star on GitHub',
+  '在 GitHub 查看源码': 'View source on GitHub',
   '返回顶部': 'Back to top',
   '统一、开源自托管的 AIDR 平台。保护 Agent、Skill、MCP 集成与 Prompt。':
     'A unified, open-source, self-hosted AIDR platform. Protects Agents, Skills, MCP integrations, and Prompts.',

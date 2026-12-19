@@ -32,7 +32,7 @@ export default function Footer() {
             </a>
             <a className="button footer-ghost" href={site.github} target="_blank" rel="noreferrer">
               <GithubIcon />
-              {t('在 GitHub 点个 Star')}
+              {t('在 GitHub 查看源码')}
             </a>
           </div>
         </div>
