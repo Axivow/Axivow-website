@@ -1,5 +1,4 @@
-// 产品仓库 main 分支目前仍落后于文档分支；main 合并最新代码后切回 main。
-const docsRef = 'phase-1-detailed-plans';
+const docsRef = 'main';
 
 export const site = {
   name: 'Axivow',
