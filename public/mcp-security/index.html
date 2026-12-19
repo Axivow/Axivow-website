@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP 安全：发现、核对与治理 MCP Server — Axivow</title>
+<meta name="description" content="Axivow 开源 MCP 安全能力：跨 Claude Code、Codex、Cursor 等主机发现 MCP Server、工具清单与配置风险，结合运行时策略与 Gateway DLP，自托管审计。">
+<meta name="keywords" content="MCP 安全, MCP security, MCP Server 风险, Model Context Protocol, AI Agent 安全, AIDR, 开源">
+<link rel="canonical" href="https://axivow.io/mcp-security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MCP 安全：发现、核对与治理 MCP Server — Axivow">
+<meta property="og:description" content="发现各端点上的 MCP Server、工具清单与配置风险，结合运行时策略、Skill 检测与 Gateway DLP。">
+<meta property="og:url" content="https://axivow.io/mcp-security/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">首页</a>
+<a href="/blog/">博客</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">MCP SECURITY</p>
+<h1>MCP 安全：先看清装了什么，再决定拦什么</h1>
+<p class="meta"><span>开源自托管 · MIT</span><span>Axivow AIDR</span></p>
+<p>MCP Server 把文件、API 与命令暴露给 AI Agent，但配置与工具清单往往没人审。Axivow 从端点自动发现 MCP Server、使用规模、暴露工具与配置版本，并支持跨终端核对与审批。</p>
+<h2>Axivow 提供什么</h2>
+<ul>
+<li><strong>MCP 资产盘点</strong>：按终端汇总 MCP Server 使用情况、工具数量、配置风险与观测证据。</li>
+<li><strong>风险核对</strong>：基于配置与工具清单的风险规则，区分观测 / 审批状态。</li>
+<li><strong>运行时策略</strong>：通过 Claude Code、Codex、Cursor 等原生 Hook 观察或阻断工具调用。</li>
+<li><strong>模型流量 DLP</strong>：可选 AI Security Gateway 对经过网关的请求/响应执行完整 DLP。</li>
+<li><strong>Skill 检测</strong>：静态分析 + 可选 AI 语义复核 + 沙箱证据（runc / Kata）。</li>
+</ul>
+<h2>重要边界</h2>
+<p>MCP 检测是<strong>配置与工具清单的风险核对</strong>，不包含对 MCP Server 代码的静态检测；未命中规则不代表安全。看不到的字段会标记为 unknown，而不是「安全」。</p>
+<h2>快速开始</h2>
+<pre><code>git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh   # 然后打开 http://localhost</code></pre>
+<p>阅读<a href="/blog/secure-claude-code-guide/">实战教程</a>或查看 <a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub 仓库</a>。</p>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

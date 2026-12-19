@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 安全：开源自托管的运行时防护与审计 — Axivow</title>
+<meta name="description" content="Axivow 为 Claude Code 提供开源自托管的 AIDR 能力：原生 Hooks + Mods 接入、运行时策略观察/阻断、会话回放、敏感数据事件、Skill 与 MCP 风险核对，以及可选 AI Gateway DLP。">
+<meta name="keywords" content="Claude Code 安全, Claude Code hooks, Claude Code security, MCP 安全, AI Agent 安全, AIDR, 开源, 自托管">
+<link rel="canonical" href="https://axivow.io/claude-code-security/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code 安全：开源自托管的运行时防护与审计 — Axivow">
+<meta property="og:description" content="Axivow 通过 Claude Code 原生 Hooks + Mods 与自托管控制面，提供运行时策略、会话回放、Skill/MCP 风险核对与 Gateway DLP。">
+<meta property="og:url" content="https://axivow.io/claude-code-security/">
+<meta property="og:image" content="https://axivow.io/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/"><img src="/logo-mark.webp" alt="">Axivow</a>
+<nav>
+<a href="/">首页</a>
+<a href="/blog/">博客</a>
+<a class="star" href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">★ Star on GitHub</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">CLAUDE CODE SECURITY</p>
+<h1>Claude Code 安全：看得见、拦得住、可审计</h1>
+<p class="meta"><span>开源自托管 · MIT</span><span>Axivow AIDR</span></p>
+<p>Claude Code 能读写文件、执行 shell、调用 MCP 工具并加载第三方 Skill，但默认没有统一的安全边界。Axivow 通过 Claude Code 原生 <strong>Settings Hooks + Mods</strong> 接入，在本机同步做放行或阻断决策，并把会话、告警、敏感数据事件和审计汇总到自托管控制台。</p>
+<h2>核心能力</h2>
+<ul>
+<li><strong>运行时策略</strong>：在 <code>PreToolUse</code> 等同步控制点执行 observe / block；决策在本机通过认证 IPC 完成，不等待网络（受控测试 p50 4.8 ms、p95 10.0 ms）。</li>
+<li><strong>会话回放与告警</strong>：逐条查看 Prompt、工具调用、策略决定与实际执行结果；只有端点实际执行了策略才叫「阻断」。</li>
+<li><strong>敏感数据与 DLP</strong>：内置 33 类敏感数据规则，覆盖云凭据、令牌与连接串；可选 AI Gateway 对模型请求/响应做完整 DLP。</li>
+<li><strong>Skill 与 MCP 风险核对</strong>：Skill 静态/AI 检测与可选沙箱证据；MCP 配置与工具清单风险核对。</li>
+<li><strong>诚实覆盖</strong>：看不到的字段标记为 unknown；策略下发、网关确认与端点执行分开记录。</li>
+</ul>
+<h2>快速开始</h2>
+<pre><code>git clone https://github.com/UzJu/Axivow.git axivow
+cd axivow
+bash scripts/deploy-local.sh   # 然后打开 http://localhost</code></pre>
+<p>详细步骤见<a href="/blog/secure-claude-code-guide/">《10 分钟用 Axivow 保护 Claude Code 与 MCP》</a>；完整文档见 <a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub 仓库</a>。</p>
+<h2>边界说明</h2>
+<ul>
+<li>覆盖取决于 Claude Code 在各版本与运行表面暴露的 Hook 能力，按产品/版本/表面/事件/动作逐项声明。</li>
+<li>MCP 检测是配置与清单风险核对，不是对 MCP Server 代码的静态分析。</li>
+<li>默认 Compose 使用 HTTP/gRPC，仅适合本机或受控内网；对外暴露需在前端终止 TLS。</li>
+</ul>
+</main>
+<footer>
+<span>© 2026 Axivow · MIT</span>
+<span><a href="https://github.com/UzJu/Axivow" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://axivow.io">axivow.io</a></span>
+</footer>
+</div>
+</body>
+</html>

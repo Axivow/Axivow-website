@@ -3,6 +3,8 @@ import { site, navLinks } from '../data/site';
 import { useLocale } from '../i18n';
 
 const resources = [
+  { label: 'Claude Code 安全', href: '/claude-code-security/' },
+  { label: 'MCP 安全', href: '/mcp-security/' },
   { label: 'GitHub 仓库', href: site.github },
   { label: '部署说明', href: site.deployReadme },
   { label: '使用文档', href: site.docs },

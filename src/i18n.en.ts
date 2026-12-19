@@ -10,6 +10,8 @@ export const en: Record<string, string> = {
   '部署说明': 'Deployment guide',
   '产品演示': 'Product demo',
   '博客': 'Blog',
+  'Claude Code 安全': 'Claude Code security',
+  'MCP 安全': 'MCP security',
   '快速开始': 'Quick start',
   '能力与适配': 'Capabilities & coverage',
   '架构': 'Architecture',

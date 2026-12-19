@@ -10,6 +10,11 @@
 - Capabilities: AI BOM discovery; Skill static/AI review with sandbox evidence; MCP configuration/tool-manifest risk review; native-hook runtime policy (observe/block); 33 built-in sensitive-data rule classes; Gateway request/response DLP; RBAC and audit
 - Honest coverage: unobservable fields are reported as unknown; policy delivery, gateway acknowledgement, and endpoint enforcement are recorded separately; only endpoint enforcement is called a block
 
+## Topic pages
+
+- Claude Code security: https://axivow.io/claude-code-security/
+- MCP security: https://axivow.io/mcp-security/
+
 ## Docs
 
 - README: https://github.com/UzJu/Axivow/blob/main/README.md
