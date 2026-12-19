@@ -1,0 +1,29 @@
+# Axivow
+
+> Axivow is an open-source, self-hosted AIDR (AI Detection & Response) platform for AI coding agents — Claude Code, Codex, Cursor, Cline, Kilo Code, OpenClaw, Qoder, WorkBuddy, Hermes, and DeepSeek Harness — plus the skills, MCP servers, and prompts they run. MIT licensed.
+
+## Key facts
+
+- Repo: https://github.com/UzJu/Axivow
+- Deploy: `git clone https://github.com/UzJu/Axivow.git axivow && cd axivow && bash scripts/deploy-local.sh` (Docker Engine + Compose v2)
+- Components: endpoint agent (Go, macOS/Windows/Linux), Control Plane (Go + PostgreSQL + React console), optional AI Security Gateway, sandbox runtime (runc/Kata)
+- Capabilities: AI BOM discovery; Skill static/AI review with sandbox evidence; MCP configuration/tool-manifest risk review; native-hook runtime policy (observe/block); 33 built-in sensitive-data rule classes; Gateway request/response DLP; RBAC and audit
+- Honest coverage: unobservable fields are reported as unknown; policy delivery, gateway acknowledgement, and endpoint enforcement are recorded separately; only endpoint enforcement is called a block
+
+## Docs
+
+- README: https://github.com/UzJu/Axivow/blob/main/README.md
+- English README: https://github.com/UzJu/Axivow/blob/main/README.en.md
+- Product guide: https://github.com/UzJu/Axivow/blob/main/docs/product/axivow-product-guide.md
+- Performance report: https://github.com/UzJu/Axivow/blob/main/docs/product/axivow-performance-report.md
+- Deployment architecture: https://github.com/UzJu/Axivow/blob/main/docs/architecture/deployment.md
+
+## Blog
+
+- Introducing Axivow (zh): https://axivow.io/blog/introducing-axivow/
+- Introducing Axivow (en): https://axivow.io/blog/introducing-axivow/en/
+- Runtime policy on AI coding agents (zh): https://axivow.io/blog/honest-aidr-technical/
+- Runtime policy on AI coding agents (en): https://axivow.io/blog/honest-aidr-technical/en/
+- Securing Claude Code and MCP in 10 minutes (zh): https://axivow.io/blog/secure-claude-code-guide/
+- Securing Claude Code and MCP in 10 minutes (en): https://axivow.io/blog/secure-claude-code-guide/en/
+- RSS: https://axivow.io/blog/feed.xml
