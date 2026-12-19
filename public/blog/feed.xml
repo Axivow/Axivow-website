@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Axivow Blog</title>
+<link>https://axivow.io/blog/</link>
+<description>Open-source self-hosted AIDR platform for AI agents — technical notes and releases.</description>
+<language>zh-CN</language>
+<atom:link href="https://axivow.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Mon, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>开源 Axivow：给 AI Agent 加一层可验证的安全边界</title>
+<link>https://axivow.io/blog/introducing-axivow/</link>
+<guid isPermaLink="true">https://axivow.io/blog/introducing-axivow/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>开源 Axivow：给 AI Agent 加一层可验证的安全边界</description>
+</item>
+<item>
+<title>Introducing Axivow: an open-source AIDR platform for AI agents</title>
+<link>https://axivow.io/blog/introducing-axivow/en/</link>
+<guid isPermaLink="true">https://axivow.io/blog/introducing-axivow/en/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>Introducing Axivow: an open-source AIDR platform for AI agents</description>
+</item>
+<item>
+<title>给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」</title>
+<link>https://axivow.io/blog/honest-aidr-technical/</link>
+<guid isPermaLink="true">https://axivow.io/blog/honest-aidr-technical/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>给 AI 编码 Agent 做运行时策略执行：Hook、覆盖缺口与「阻断」</description>
+</item>
+<item>
+<title>Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what “blocked” should mean</title>
+<link>https://axivow.io/blog/honest-aidr-technical/en/</link>
+<guid isPermaLink="true">https://axivow.io/blog/honest-aidr-technical/en/</guid>
+<pubDate>Mon, 19 Dec 2026 00:00:00 +0000</pubDate>
+<description>Enforcing runtime policy on AI coding agents: hooks, coverage gaps, and what “blocked” should mean</description>
+</item>
+</channel>
+</rss>
